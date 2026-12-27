@@ -28,12 +28,19 @@
     }
     .hero-bg {
       position: relative;
-      background-color: #18080c;
-      background-image: url('./hotel-gece.jpg');
-      background-size: 100% auto;
-      background-repeat: no-repeat;
-      background-position: center bottom;
+      background-color: var(--burgundy-dark);
       overflow: hidden;
+    }
+    .hero-bg::before {
+      content: "";
+      position: absolute;
+      inset: -14%;
+      background-image: url('./hotel-gece.jpg');
+      background-size: cover;
+      background-position: center;
+      transform: scale(0.84);
+      transform-origin: center center;
+      pointer-events: none;
     }
     .gold-border {
       border-color: rgba(200, 150, 62, 0.35);
@@ -69,9 +76,9 @@
   <!-- ANA UYGULAMA -->
   <div id="main-app" class="flex-1 flex flex-col max-w-md mx-auto w-full bg-[#F8F5F0] shadow-2xl min-h-screen relative">
     
-    <!-- ÜST HERO ALANI (Havuz dahil geniş kadraj) -->
-    <header class="hero-bg text-white px-5 pt-6 pb-20 rounded-b-3xl shadow-lg relative overflow-hidden">
-      <div class="absolute inset-0 bg-gradient-to-b from-black/45 via-black/15 to-[#4A0818]/40 pointer-events-none"></div>
+    <!-- ÜST HERO ALANI -->
+    <header class="hero-bg text-white px-5 pt-6 pb-6 rounded-b-3xl shadow-lg relative overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-b from-black/25 via-[#4A0818]/35 to-[#4A0818]/62 pointer-events-none"></div>
       
       <div class="relative z-10 flex items-center justify-between gap-2 mb-5">
         <div class="flex items-center gap-3 min-w-0">
@@ -84,7 +91,7 @@
           <div class="min-w-0">
             <span class="inline-block text-[10.5px] font-extrabold tracking-[0.16em] uppercase text-[#FFE8B3] bg-[#4A0818]/85 border border-[#F4D99F]/70 px-2.5 py-0.5 rounded-full mb-1 shadow-sm" data-i18n="appBadge">MİSAFİR ASİSTANI</span>
             <h1 class="text-base font-extrabold tracking-wide text-white leading-tight truncate drop-shadow-sm">Akgün Elazığ Hotel</h1>
-            <p class="text-[12px] font-semibold tracking-wider text-[#F4D99F] mt-0.5 truncate drop-shadow-sm" data-i18n="slogan">Anadolu'nun Lüksü</p>
+            <p class="text-[12px] font-semibold tracking-wider text-[#F4D99F] mt-0.5 truncate" data-i18n="slogan">Anadolu'nun Lüksü</p>
           </div>
         </div>
 
@@ -93,13 +100,13 @@
         </button>
       </div>
 
-      <!-- Hızlı Erişim Butonları -->
+      <!-- Hızlı Erişim Butonları (Sadece üst ve alt boşluk hafifçe küçültüldü) -->
       <div class="relative z-10 grid grid-cols-2 gap-2.5">
-        <a href="https://www.akgunelazighotel.com" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 bg-black/35 hover:bg-black/50 backdrop-blur-md border border-white/30 rounded-xl py-2.5 px-3 text-xs font-semibold transition">
+        <a href="https://www.akgunelazighotel.com" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 rounded-xl py-1.5 px-3 text-xs font-semibold transition">
           <i data-lucide="globe" class="w-4 h-4 text-[#F4D99F]"></i>
           <span data-i18n="websiteBtn">Web Sitesi</span>
         </a>
-        <a href="https://akgun.webteknoyazilim.com/satis_noktasi_urun_listesi.php?satis_noktasi=1" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 bg-[#7A0F28] hover:bg-[#5E0B1F] text-white border border-[#F4D99F]/80 rounded-xl py-2.5 px-3 text-xs font-bold shadow-md transition">
+        <a href="https://akgun.webteknoyazilim.com/satis_noktasi_urun_listesi.php?satis_noktasi=1" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 bg-[#7A0F28] hover:bg-[#5E0B1F] text-white border border-[#F4D99F]/80 rounded-xl py-1.5 px-3 text-xs font-bold shadow-md transition">
           <i data-lucide="utensils" class="w-4 h-4 text-[#F4D99F]"></i>
           <span data-i18n="menuBtn">QR Menü</span>
         </a>
@@ -110,7 +117,7 @@
     <main class="flex-1 p-4 space-y-3.5">
       <div class="grid grid-cols-2 gap-3">
         
-        <button data-modal="modal-hotel" class="card-btn p-4 flex flex-col items-start gap-2.5 text-left">
+        <button data-modal="modal-hotel" class="card-btn py-2.5 px-4 flex flex-col items-start gap-2 text-left">
           <div class="w-10 h-10 rounded-xl bg-[#7A0F28]/10 text-[#7A0F28] flex items-center justify-center">
             <i data-lucide="building-2" class="w-5 h-5"></i>
           </div>
@@ -120,7 +127,7 @@
           </div>
         </button>
 
-        <button data-modal="modal-breakfast" class="card-btn p-4 flex flex-col items-start gap-2.5 text-left">
+        <button data-modal="modal-breakfast" class="card-btn py-2.5 px-4 flex flex-col items-start gap-2 text-left">
           <div class="w-10 h-10 rounded-xl bg-[#C8963E]/15 text-[#9a6f25] flex items-center justify-center">
             <i data-lucide="coffee" class="w-5 h-5"></i>
           </div>
@@ -130,7 +137,7 @@
           </div>
         </button>
 
-        <button data-modal="modal-wifi" class="card-btn p-4 flex flex-col items-start gap-2.5 text-left">
+        <button data-modal="modal-wifi" class="card-btn py-2.5 px-4 flex flex-col items-start gap-2 text-left">
           <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
             <i data-lucide="wifi" class="w-5 h-5"></i>
           </div>
@@ -141,7 +148,7 @@
         </button>
 
         <!-- RESTAURANT QR MENÜ (Çok hafif kırmızı vurgu) -->
-        <a href="https://akgun.webteknoyazilim.com/satis_noktasi_urun_listesi.php?satis_noktasi=1" target="_blank" rel="noopener" class="card-btn menu-card-highlight p-4 flex flex-col items-start gap-2.5 text-left">
+        <a href="https://akgun.webteknoyazilim.com/satis_noktasi_urun_listesi.php?satis_noktasi=1" target="_blank" rel="noopener" class="card-btn menu-card-highlight py-2.5 px-4 flex flex-col items-start gap-2 text-left">
           <div class="w-10 h-10 rounded-xl bg-[#991B2D]/12 text-[#8C1D2D] flex items-center justify-center">
             <i data-lucide="book-open" class="w-5 h-5"></i>
           </div>
@@ -151,7 +158,7 @@
           </div>
         </a>
 
-        <!-- ELAZIĞ GEZİLECEK YERLER -->
+        <!-- ELAZIĞ GEZİLECEK YERLER (Hiç değiştirilmedi) -->
         <button data-modal="modal-places" class="col-span-2 card-btn overflow-hidden text-left">
           <div class="h-40 w-full relative bg-[#4A0818]">
             <img src="./elazig-gezilecek-yerler.jpg" onerror="this.onerror=null;this.src='./elazig-gezilecek-yerler.jpeg';" alt="Elazığ Gezilecek Yerler" class="w-full h-full object-cover" />
@@ -164,7 +171,7 @@
           </div>
         </button>
 
-        <button data-modal="modal-avm" class="card-btn p-4 flex flex-col items-start gap-2.5 text-left">
+        <button data-modal="modal-avm" class="card-btn py-2.5 px-4 flex flex-col items-start gap-2 text-left">
           <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center">
             <i data-lucide="shopping-bag" class="w-5 h-5"></i>
           </div>
@@ -175,7 +182,7 @@
         </button>
 
         <!-- ETKİNLİKLERİMİZ (Instagram) -->
-        <button data-modal="modal-events" class="card-btn p-4 flex flex-col items-start gap-2.5 text-left">
+        <button data-modal="modal-events" class="card-btn py-2.5 px-4 flex flex-col items-start gap-2 text-left">
           <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] text-white flex items-center justify-center shadow-sm">
             <i data-lucide="instagram" class="w-5 h-5"></i>
           </div>
@@ -187,13 +194,13 @@
 
       </div>
 
-      <!-- İLETİŞİM BUTONLARI -->
+      <!-- İLETİŞİM BUTONLARI (Sadece üst ve alt boşluk hafifçe küçültüldü) -->
       <div class="grid grid-cols-2 gap-3 pt-1">
-        <a href="https://wa.me/905302480245" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 bg-[#1e8e4e] hover:bg-[#197841] text-white py-3.5 rounded-2xl text-xs font-bold shadow-md active:scale-95 transition">
+        <a href="https://wa.me/905302480245" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 bg-[#1e8e4e] hover:bg-[#197841] text-white py-2.5 rounded-2xl text-xs font-bold shadow-md active:scale-95 transition">
           <i data-lucide="message-circle" class="w-4 h-4"></i>
           <span>WhatsApp</span>
         </a>
-        <a href="tel:+905302480245" class="flex items-center justify-center gap-2 bg-[#7A0F28] hover:bg-[#630c20] text-white py-3.5 rounded-2xl text-xs font-bold shadow-md active:scale-95 transition">
+        <a href="tel:+905302480245" class="flex items-center justify-center gap-2 bg-[#7A0F28] hover:bg-[#630c20] text-white py-2.5 rounded-2xl text-xs font-bold shadow-md active:scale-95 transition">
           <i data-lucide="phone-call" class="w-4 h-4"></i>
           <span data-i18n="callBtn">Resepsiyonu Ara</span>
         </a>
