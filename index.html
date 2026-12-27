@@ -4,9 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Akgün Elazığ Hotel — Misafir Asistanı</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
     :root {
@@ -19,7 +17,7 @@
     body {
       background-color: #EFEAE2;
       color: #1f1f1f;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
     .akgun-emblem {
@@ -47,6 +45,11 @@
     .card-btn:active {
       transform: scale(0.97);
     }
+    .menu-card-highlight {
+      background: linear-gradient(135deg, #FFFFFF 0%, #FFF4F5 100%);
+      border: 1px solid rgba(153, 27, 45, 0.24);
+      box-shadow: 0 4px 16px rgba(122, 15, 40, 0.08);
+    }
     .tab-btn {
       transition: all 0.2s ease;
     }
@@ -60,7 +63,7 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- ANA UYGULAMA (Doğrudan Açılır) -->
+  <!-- ANA UYGULAMA -->
   <div id="main-app" class="flex-1 flex flex-col max-w-md mx-auto w-full bg-[#F8F5F0] shadow-2xl min-h-screen relative">
     
     <!-- ÜST HERO ALANI -->
@@ -69,16 +72,9 @@
       
       <div class="relative z-10 flex items-center justify-between gap-2 mb-5">
         <div class="flex items-center gap-3 min-w-0">
-          <!-- Oval Logo -->
           <div class="w-14 h-12 shrink-0 flex items-center justify-center">
-            <img
-              src="./akgun-logo.png?v=20261228"
-              onerror="this.onerror=null;this.src='./akgun-logo.jpg?v=20261228';"
-              alt="Akgün Elazığ Hotel"
-              class="akgun-emblem drop-shadow-md"
-            />
+            <img src="./akgun-logo.png?v=20261228" onerror="this.onerror=null;this.src='./akgun-logo.jpg?v=20261228';" alt="Akgün Elazığ Hotel" class="akgun-emblem drop-shadow-md" />
           </div>
-          <!-- Başlık, Rozet ve Slogan -->
           <div class="min-w-0">
             <span class="inline-block text-[10px] font-bold tracking-[0.18em] uppercase text-[#F4D99F] bg-white/10 border border-[#F4D99F]/30 px-2 py-0.5 rounded-full mb-1" data-i18n="appBadge">MİSAFİR ASİSTANI</span>
             <h1 class="text-base font-extrabold tracking-wide text-white leading-tight truncate">Akgün Elazığ Hotel</h1>
@@ -86,8 +82,7 @@
           </div>
         </div>
 
-        <!-- TR / EN Dil Değiştirici -->
-        <button id="lang-toggle" class="px-3 h-8 rounded-full bg-[#C8963E] text-[#3A0512] text-xs font-bold shadow-md active:scale-95 shrink-0 cursor-pointer">
+        <button id="lang-toggle" class="px-3 h-8 rounded-full bg-[#C8963E] text-[#3A0512] text-xs font-bold shadow-md active:scale-95 shrink-0">
           EN
         </button>
       </div>
@@ -109,8 +104,7 @@
     <main class="flex-1 p-4 space-y-3.5">
       <div class="grid grid-cols-2 gap-3">
         
-        <!-- Otel Bilgileri -->
-        <button data-modal="modal-hotel" class="card-btn p-4 flex flex-col items-start gap-2.5 text-left cursor-pointer">
+        <button data-modal="modal-hotel" class="card-btn p-4 flex flex-col items-start gap-2.5 text-left">
           <div class="w-10 h-10 rounded-xl bg-[#7A0F28]/10 text-[#7A0F28] flex items-center justify-center">
             <i data-lucide="building-2" class="w-5 h-5"></i>
           </div>
@@ -120,8 +114,7 @@
           </div>
         </button>
 
-        <!-- Kahvaltı -->
-        <button data-modal="modal-breakfast" class="card-btn p-4 flex flex-col items-start gap-2.5 text-left cursor-pointer">
+        <button data-modal="modal-breakfast" class="card-btn p-4 flex flex-col items-start gap-2.5 text-left">
           <div class="w-10 h-10 rounded-xl bg-[#C8963E]/15 text-[#9a6f25] flex items-center justify-center">
             <i data-lucide="coffee" class="w-5 h-5"></i>
           </div>
@@ -131,8 +124,7 @@
           </div>
         </button>
 
-        <!-- Wi-Fi -->
-        <button data-modal="modal-wifi" class="card-btn p-4 flex flex-col items-start gap-2.5 text-left cursor-pointer">
+        <button data-modal="modal-wifi" class="card-btn p-4 flex flex-col items-start gap-2.5 text-left">
           <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
             <i data-lucide="wifi" class="w-5 h-5"></i>
           </div>
@@ -142,26 +134,21 @@
           </div>
         </button>
 
-        <!-- Restaurant QR Menü -->
-        <a href="https://akgun.webteknoyazilim.com/satis_noktasi_urun_listesi.php?satis_noktasi=1" target="_blank" rel="noopener" class="card-btn p-4 flex flex-col items-start gap-2.5 text-left">
-          <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center">
+        <!-- RESTAURANT QR MENÜ (Çok hafif kırmızı vurgu) -->
+        <a href="https://akgun.webteknoyazilim.com/satis_noktasi_urun_listesi.php?satis_noktasi=1" target="_blank" rel="noopener" class="card-btn menu-card-highlight p-4 flex flex-col items-start gap-2.5 text-left">
+          <div class="w-10 h-10 rounded-xl bg-[#991B2D]/12 text-[#8C1D2D] flex items-center justify-center">
             <i data-lucide="book-open" class="w-5 h-5"></i>
           </div>
           <div>
-            <h2 class="text-sm font-bold text-[#4A0818]" data-i18n="cardMenu">Restaurant QR Menü</h2>
-            <p class="text-[11px] text-gray-500 mt-0.5" data-i18n="cardMenuSub">Dijital yemek listesi</p>
+            <h2 class="text-sm font-bold text-[#6B1020]" data-i18n="cardMenu">Restaurant QR Menü</h2>
+            <p class="text-[11px] text-[#8C1D2D]/75 mt-0.5 font-medium" data-i18n="cardMenuSub">Dijital yemek listesi</p>
           </div>
         </a>
 
-        <!-- ELAZIĞ GEZİLECEK YERLER (Büyük Kapaklı) -->
-        <button data-modal="modal-places" class="col-span-2 card-btn overflow-hidden text-left cursor-pointer">
+        <!-- ELAZIĞ GEZİLECEK YERLER -->
+        <button data-modal="modal-places" class="col-span-2 card-btn overflow-hidden text-left">
           <div class="h-40 w-full relative bg-[#4A0818]">
-            <img
-              src="./elazig-gezilecek-yerler.jpg"
-              onerror="this.onerror=null;this.src='./elazig-gezilecek-yerler.jpeg';"
-              alt="Elazığ Gezilecek Yerler"
-              class="w-full h-full object-cover"
-            />
+            <img src="./elazig-gezilecek-yerler.jpg" onerror="this.onerror=null;this.src='./elazig-gezilecek-yerler.jpeg';" alt="Elazığ Gezilecek Yerler" class="w-full h-full object-cover" />
             <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent flex items-end p-4">
               <div class="text-white">
                 <h2 class="text-lg font-bold leading-tight" data-i18n="cardPlaces">Elazığ Gezilecek Yerler</h2>
@@ -171,8 +158,7 @@
           </div>
         </button>
 
-        <!-- Akgün AVM -->
-        <button data-modal="modal-avm" class="card-btn p-4 flex flex-col items-start gap-2.5 text-left cursor-pointer">
+        <button data-modal="modal-avm" class="card-btn p-4 flex flex-col items-start gap-2.5 text-left">
           <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center">
             <i data-lucide="shopping-bag" class="w-5 h-5"></i>
           </div>
@@ -182,8 +168,8 @@
           </div>
         </button>
 
-        <!-- Etkinliklerimiz (Instagram) -->
-        <button data-modal="modal-events" class="card-btn p-4 flex flex-col items-start gap-2.5 text-left cursor-pointer">
+        <!-- ETKİNLİKLERİMİZ (Instagram) -->
+        <button data-modal="modal-events" class="card-btn p-4 flex flex-col items-start gap-2.5 text-left">
           <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] text-white flex items-center justify-center shadow-sm">
             <i data-lucide="instagram" class="w-5 h-5"></i>
           </div>
@@ -211,12 +197,7 @@
     <!-- FOOTER -->
     <footer class="px-4 py-5 text-center border-t border-gray-200/70 bg-white/70">
       <div class="w-16 h-10 mx-auto mb-2 flex items-center justify-center">
-        <img
-          src="./akgun-logo.png?v=20261228"
-          onerror="this.onerror=null;this.src='./akgun-logo.jpg?v=20261228';"
-          alt="Akgün Elazığ Hotel"
-          class="akgun-emblem"
-        />
+        <img src="./akgun-logo.png?v=20261228" onerror="this.onerror=null;this.src='./akgun-logo.jpg?v=20261228';" alt="Akgün Elazığ Hotel" class="akgun-emblem" />
       </div>
       <p class="text-[11px] text-gray-500 font-medium">Akgün Elazığ Hotel • www.akgunelazighotel.com</p>
     </footer>
@@ -228,16 +209,11 @@
       <div class="bg-[#7A0F28] text-white px-5 py-4 flex items-center justify-between shrink-0">
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-8 h-6 flex items-center justify-center shrink-0">
-            <img
-              src="./akgun-logo.png?v=20261228"
-              onerror="this.onerror=null;this.src='./akgun-logo.jpg?v=20261228';"
-              alt=""
-              class="akgun-emblem"
-            />
+            <img src="./akgun-logo.png?v=20261228" onerror="this.onerror=null;this.src='./akgun-logo.jpg?v=20261228';" alt="" class="akgun-emblem" />
           </div>
           <h3 id="modal-title" class="text-sm font-bold tracking-wide truncate"></h3>
         </div>
-        <button id="modal-close" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center active:scale-95 shrink-0 cursor-pointer">
+        <button id="modal-close" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center active:scale-95 shrink-0">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -246,7 +222,6 @@
   </div>
 
   <script>
-    // Çift Dilli Metinler (TR / EN)
     const I18N = {
       tr: {
         appBadge: 'MİSAFİR ASİSTANI',
@@ -294,7 +269,6 @@
 
     let currentLang = 'tr';
 
-    // Oda Tipleri (Toplam 142 oda, 14 süit)
     const ROOM_TYPES = [
       { name: 'Tek Kişilik Oda', features: 'Tek kişilik konforlu yatak, LCD TV, minibar, kasa, merkezi klima, ücretsiz Wi-Fi' },
       { name: 'Çift Kişilik Oda', features: 'Geniş çift kişilik yatak, LCD TV, minibar, çay-kahve seti, özel banyo' },
@@ -305,7 +279,6 @@
       { name: 'Engelli Dostu Oda', features: 'Tekerlekli sandalye erişimine uygun geniş kapı ve özel banyo tasarımı' }
     ];
 
-    // 7 Etkinlik ve Toplantı Salonu
     const HALLS = [
       { name: 'Havuz Başı', cap: '1000 Kişi', type: 'Düğün, Gala & Açık Hava Daveti' },
       { name: 'Harput Salonu', cap: '500 Kişi', type: 'Kongre, Seminer & Balo' },
@@ -316,37 +289,186 @@
       { name: 'Keban Salonu', cap: '30 Kişi', type: 'VIP Yönetim Kurulu Toplantısı' }
     ];
 
-    // Akgün AVM 29 Mağaza
-    const DEFAULT_STORES = [
-      'MARKA DÜNYASI','Acı Kahve & Harput Dibek','AYD STYLE','BEBETO STAND','BLUE HOME HALI',
-      'PAÇACI AĞA','DİLEK BUJİTERİM','KUTA','GARNISH','KOTON KİDS','LE MARCO AMBAR',
-      'MİGROS','TÜTSÜ STAND','SABUN STAND','TEFAL MODAM ZÜCCACİYE','WHİTE STONE ERKEK GİYİM',
-      'STÜDYO HAYAT','EMS FİTNES','HAİR CHEF BAYAN KUAFÖRÜ','KUMPİRCİ','OVER STYLE',
-      'PİZZA CİTY','YÖREMİN MUTFAĞI ( Ev Yemekleri )','PLANET OYUN SALONU','ÇİLEK ODASI',
-      'Fİ SANAT ( Tiyatro )','FİTNESS FASHİONS','HOME BURGER','Bambi Yatak'
+    // Sektör ikonlarıyla düzenli Akgün AVM mağaza listesi (Alfabetik)
+    const AVM_STORES = [
+      { name: 'Acı Kahve & Harput Dibek', icon: 'coffee', cat: 'Kafe', catEn: 'Cafe' },
+      { name: 'AYD STYLE', icon: 'shirt', cat: 'Giyim', catEn: 'Fashion' },
+      { name: 'Bambi Yatak', icon: 'bed', cat: 'Ev & Yatak', catEn: 'Home' },
+      { name: 'BEBETO STAND', icon: 'candy', cat: 'Şekerleme', catEn: 'Sweets' },
+      { name: 'BLUE HOME HALI', icon: 'home', cat: 'Ev Tekstili', catEn: 'Home Decor' },
+      { name: 'ÇİLEK ODASI', icon: 'sofa', cat: 'Mobilya', catEn: 'Furniture' },
+      { name: 'DİLEK BUJİTERİM', icon: 'gem', cat: 'Aksesuar', catEn: 'Accessories' },
+      { name: 'EMS FİTNES', icon: 'dumbbell', cat: 'Spor', catEn: 'Fitness' },
+      { name: 'Fİ SANAT ( Tiyatro )', icon: 'theater', cat: 'Kültür & Sanat', catEn: 'Theater' },
+      { name: 'FİTNESS FASHİONS', icon: 'shirt', cat: 'Spor Giyim', catEn: 'Sportswear' },
+      { name: 'GARNISH', icon: 'utensils', cat: 'Yeme-İçme', catEn: 'Dining' },
+      { name: 'HAİR CHEF BAYAN KUAFÖRÜ', icon: 'scissors', cat: 'Kuaför', catEn: 'Salon' },
+      { name: 'HOME BURGER', icon: 'utensils-crossed', cat: 'Fast Food', catEn: 'Burger' },
+      { name: 'KOTON KİDS', icon: 'baby', cat: 'Çocuk Giyim', catEn: 'Kids Wear' },
+      { name: 'KUMPİRCİ', icon: 'utensils', cat: 'Yeme-İçme', catEn: 'Food' },
+      { name: 'KUTA', icon: 'shopping-bag', cat: 'Mağaza', catEn: 'Store' },
+      { name: 'LE MARCO AMBAR', icon: 'shirt', cat: 'Giyim', catEn: 'Fashion' },
+      { name: 'MARKA DÜNYASI', icon: 'shirt', cat: 'Giyim', catEn: 'Fashion' },
+      { name: 'MİGROS', icon: 'shopping-cart', cat: 'Süpermarket', catEn: 'Market' },
+      { name: 'OVER STYLE', icon: 'shirt', cat: 'Giyim', catEn: 'Fashion' },
+      { name: 'PAÇACI AĞA', icon: 'soup', cat: 'Restoran', catEn: 'Restaurant' },
+      { name: 'PİZZA CİTY', icon: 'pizza', cat: 'Fast Food', catEn: 'Pizza' },
+      { name: 'PLANET OYUN SALONU', icon: 'gamepad-2', cat: 'Eğlence', catEn: 'Arcade' },
+      { name: 'SABUN STAND', icon: 'sparkles', cat: 'Kozmetik', catEn: 'Cosmetics' },
+      { name: 'STÜDYO HAYAT', icon: 'camera', cat: 'Fotoğraf', catEn: 'Studio' },
+      { name: 'TEFAL MODAM ZÜCCACİYE', icon: 'lamp', cat: 'Züccaciye', catEn: 'Kitchenware' },
+      { name: 'TÜTSÜ STAND', icon: 'flame', cat: 'Dekorasyon', catEn: 'Incense' },
+      { name: 'WHİTE STONE ERKEK GİYİM', icon: 'shirt', cat: 'Erkek Giyim', catEn: 'Menswear' },
+      { name: 'YÖREMİN MUTFAĞI ( Ev Yemekleri )', icon: 'utensils', cat: 'Ev Yemekleri', catEn: 'Home Food' }
     ];
 
-    // Elazığ Gezilecek Yerler (16 Rota)
     const PLACES = [
-      { name: 'Kültür Park', dist: '~4 km', time: '8 dk', q: 'Kültür Park Elazığ', desc: 'Geniş yürüyüş parkurları, süs havuzları, yeşil alanları ve dinlenme köşeleriyle Elazığ’ın en ferah şehir parkıdır.', tip: 'Gün batımı ve akşam yürüyüşü için idealdir.' },
-      { name: 'Elazığ Arkeoloji ve Etnografya Müzesi', dist: '~4,5 km', time: '10 dk', q: 'Elazığ Arkeoloji ve Etnografya Müzesi', desc: 'Urartu, Roma, Bizans ve Osmanlı dönemlerine ait binlerce yıllık eserleri barındıran müze, Elazığ’ın zengin kültürel mirasını kronolojik olarak sunar.', tip: 'Pazartesi günleri kapalıdır; ziyaret öncesi saatleri kontrol ediniz.' },
-      { name: 'Elazığ Kapalı Çarşı', dist: '~6 km', time: '12 dk', q: 'Elazığ Kapalı Çarşı', desc: 'Orcik, pestil, dut unu, badem şekeri, peynirli ekmek ve yöresel baharatlar için şehrin en köklü ve doğru adresidir.', tip: 'Elazığ’a özgü hediyelik alışverişi için uğrayabilirsiniz.' },
-      { name: 'Harput Kalesi (Süt Kalesi)', dist: '~11 km', time: '18 dk', q: 'Harput Kalesi Elazığ', desc: 'Sarp kayalıklar üzerine kurulu tarihi kale, rivayete göre harcında su yerine süt kullanıldığı için Süt Kalesi olarak anılır. Tüm Elazığ ovasına hakim eşsiz bir manzara sunar.', tip: 'Gün batımında muhteşem fotoğraf kareleri yakalayabilirsiniz.' },
-      { name: 'Harput Ulu Camii', dist: '~11 km', time: '18 dk', q: 'Harput Ulu Camii Elazığ', desc: '1156-1157 yıllarında Artuklular döneminde yaptırılan cami, eğik tuğla minaresiyle dünyaca ünlüdür ve Anadolu’nun en eski camilerindendir.', tip: 'Harput Kalesi ve Şefik Gül Kültür Evi ile aynı rotada gezilebilir.' },
-      { name: 'Şefik Gül Kültür Evi (Harput)', dist: '~11 km', time: '18 dk', q: 'Şefik Gül Kültür Evi Harput', desc: 'Geleneksel Harput sivil mimarisinin en güzel örneklerinden biri olan tarihi konak, yöresel eşyalar ve etnografik dokusuyla müze olarak hizmet verir.', tip: 'Kısa ve keyifli bir kültür molası için çok uygundur.' },
-      { name: 'Meryem Ana Kilisesi (Harput)', dist: '~11,5 km', time: '19 dk', q: 'Harput Meryem Ana Kilisesi', desc: 'Kayalara oyulmuş duvarları ve mağara dokusuyla Anadolu’nun en eski Süryani inanç yapılarından biridir.', tip: 'İç mekanın sessiz ve tarihi atmosferini deneyimleyin.' },
-      { name: 'Arap Baba Türbesi', dist: '~11,5 km', time: '19 dk', q: 'Arap Baba Türbesi Harput', desc: 'Selçuklu dönemine ait olan türbe, Harput’un en önemli manevi ve tarihi durakları arasında yer alır.', tip: 'Harput merkez gezisi sırasında kolayca yürüyerek ulaşılabilir.' },
-      { name: 'Buzluk Mağarası', dist: '~18 km', time: '26 dk', q: 'Buzluk Mağarası Elazığ', desc: 'Jeolojik yapısı sayesinde yaz aylarında dahi içinde doğal buz sarkıtları oluşabilen ilginç bir doğa harikasıdır.', tip: 'Mağara içi serin olduğu için yanınıza ince bir hırka alın.' },
-      { name: 'Hazar Gölü (Sivrice)', dist: '~30 km', time: '30 dk', q: 'Hazar Gölü Sivrice Elazığ', desc: 'Berrak suları, plajları ve çevresini saran dağ manzarasıyla bölgenin en gözde tektonik göl rotasıdır.', tip: 'Göl kıyısında çay ve gün batımı keyfi yapabilirsiniz.' },
-      { name: 'Hazarbaba Kayak Merkezi', dist: '~34 km', time: '38 dk', q: 'Hazarbaba Kayak Merkezi Elazığ', desc: 'Hazar Gölü manzarasına karşı kayak yapılabilen, kış sporları ve manzara tutkunları için popüler bir tesistir.', tip: 'Kış sezonunda çıkmadan önce pist ve hava durumunu kontrol edin.' },
-      { name: 'Keban Barajı ve Çırçır Şelalesi', dist: '~48 km', time: '45 dk', q: 'Çırçır Şelalesi Keban Elazığ', desc: 'Serin suları, yemyeşil doğası ve taze alabalık tesisleriyle ünlü keyifli bir günübirlik duraktır.', tip: 'Göl kenarında taze alabalık molası verebilirsiniz.' },
-      { name: 'Pertek Kalesi ve Feribot İskelesi', dist: '~52 km', time: '55 dk', q: 'Pertek Kalesi Tunceli Elazığ Feribot', desc: 'Keban Baraj Gölü suları içinde adayı andıran konumuyla büyüleyici bir manzara sunan tarihi kaledir.', tip: 'Karşıya geçiş için feribot saatlerini önceden kontrol etmeniz önerilir.' },
-      { name: 'Golan Kaplıcaları', dist: '~62 km', time: '60 dk', q: 'Golan Kaplıcaları Karakoçan Elazığ', desc: 'Şifalı termal suları ve doğal vadisiyle sağlık turizmi açısından öne çıkan huzurlu bir dinlenme noktasıdır.', tip: 'Sabah erken saatler daha sakin bir ziyaret sağlar.' },
-      { name: 'Saklıkapı ve Karaleylek Kanyonları', dist: '~68 km', time: '65 dk', q: 'Saklıkapı Kanyonu Baskil Elazığ', desc: 'Fırat kıyısında dik kaya duvarları ve berrak sularıyla macera ve doğa fotoğrafçılığı tutkunlarının gözde rotasıdır.', tip: 'Yürüyüş için kaymaz tabanlı uygun ayakkabı tercih edin.' },
-      { name: 'Palu Kalesi ve Murat Nehri', dist: '~75 km', time: '70 dk', q: 'Palu Kalesi Elazığ', desc: 'Murat Nehri kıyısında Urartu kaya mezarları, kitabeler ve tarihi köprü manzarasıyla öne çıkan köklü bir yerleşimdir.', tip: 'Tarihi dokuyu rahat gezmek için yarım gün ayırabilirsiniz.' }
+      {
+        name: 'Kültür Park', nameEn: 'Kültür Park',
+        dist: '~4 km', time: '8 dk', timeEn: '8 min',
+        q: 'Kültür Park Elazığ',
+        desc: 'Geniş yürüyüş parkurları, süs havuzları, yeşil alanları ve dinlenme köşeleriyle Elazığ’ın en ferah şehir parkıdır.',
+        descEn: 'Elazığ’s most spacious city park featuring wide walking paths, ornamental pools, green lawns, and relaxing areas.',
+        tip: 'Gün batımı ve akşam yürüyüşü için idealdir.',
+        tipEn: 'Ideal for sunset views and evening walks.'
+      },
+      {
+        name: 'Elazığ Arkeoloji ve Etnografya Müzesi', nameEn: 'Elazığ Archaeology & Ethnography Museum',
+        dist: '~4,5 km', time: '10 dk', timeEn: '10 min',
+        q: 'Elazığ Arkeoloji ve Etnografya Müzesi',
+        desc: 'Urartu, Roma, Bizans ve Osmanlı dönemlerine ait binlerce yıllık eserleri barındıran müze, Elazığ’ın zengin kültürel mirasını kronolojik olarak sunar.',
+        descEn: 'Showcasing artifacts from the Urartian, Roman, Byzantine, and Ottoman eras, presenting Elazığ’s rich heritage chronologically.',
+        tip: 'Pazartesi günleri kapalıdır; ziyaret öncesi saatleri kontrol ediniz.',
+        tipEn: 'Closed on Mondays; please check opening hours before visiting.'
+      },
+      {
+        name: 'Elazığ Kapalı Çarşı', nameEn: 'Elazığ Grand Bazaar',
+        dist: '~6 km', time: '12 dk', timeEn: '12 min',
+        q: 'Elazığ Kapalı Çarşı',
+        desc: 'Orcik, pestil, dut unu, badem şekeri, peynirli ekmek ve yöresel baharatlar için şehrin en köklü ve doğru adresidir.',
+        descEn: 'The city’s most authentic market for local delicacies such as orcik, pestil, mulberry flour, almond candy, and spices.',
+        tip: 'Elazığ’a özgü hediyelik alışverişi için uğrayabilirsiniz.',
+        tipEn: 'A great stop for authentic local gifts and souvenirs.'
+      },
+      {
+        name: 'Harput Kalesi (Süt Kalesi)', nameEn: 'Harput Castle (Milk Castle)',
+        dist: '~11 km', time: '18 dk', timeEn: '18 min',
+        q: 'Harput Kalesi Elazığ',
+        desc: 'Sarp kayalıklar üzerine kurulu tarihi kale, rivayete göre harcında su yerine süt kullanıldığı için Süt Kalesi olarak anılır. Tüm Elazığ ovasına hakim eşsiz bir manzara sunar.',
+        descEn: 'Perched on steep cliffs and nicknamed the Milk Castle due to local legend, offering panoramic views over the Elazığ plain.',
+        tip: 'Gün batımında muhteşem fotoğraf kareleri yakalayabilirsiniz.',
+        tipEn: 'Wonderful spot for sunset photography.'
+      },
+      {
+        name: 'Harput Ulu Camii', nameEn: 'Harput Grand Mosque',
+        dist: '~11 km', time: '18 dk', timeEn: '18 min',
+        q: 'Harput Ulu Camii Elazığ',
+        desc: '1156-1157 yıllarında Artuklular döneminde yaptırılan cami, eğik tuğla minaresiyle dünyaca ünlüdür ve Anadolu’nun en eski camilerindendir.',
+        descEn: 'Built in 1156–1157 during the Artuqid period, famous for its leaning brick minaret and one of Anatolia’s oldest mosques.',
+        tip: 'Harput Kalesi ve Şefik Gül Kültür Evi ile aynı rotada gezilebilir.',
+        tipEn: 'Easily combined with Harput Castle and Şefik Gül Culture House.'
+      },
+      {
+        name: 'Şefik Gül Kültür Evi (Harput)', nameEn: 'Şefik Gül Culture House (Harput)',
+        dist: '~11 km', time: '18 dk', timeEn: '18 min',
+        q: 'Şefik Gül Kültür Evi Harput',
+        desc: 'Geleneksel Harput sivil mimarisinin en güzel örneklerinden biri olan tarihi konak, yöresel eşyalar ve etnografik dokusuyla müze olarak hizmet verir.',
+        descEn: 'A historic mansion exemplifying traditional Harput civil architecture, serving as an ethnographic museum.',
+        tip: 'Kısa ve keyifli bir kültür molası için çok uygundur.',
+        tipEn: 'Perfect for a short and pleasant cultural break.'
+      },
+      {
+        name: 'Meryem Ana Kilisesi (Harput)', nameEn: 'Virgin Mary Church (Harput)',
+        dist: '~11,5 km', time: '19 dk', timeEn: '19 min',
+        q: 'Harput Meryem Ana Kilisesi',
+        desc: 'Kayalara oyulmuş duvarları ve mağara dokusuyla Anadolu’nun en eski Süryani inanç yapılarından biridir.',
+        descEn: 'One of Anatolia’s oldest Syriac Christian churches, built directly into rocky cave walls.',
+        tip: 'İç mekanın sessiz ve tarihi atmosferini deneyimleyin.',
+        tipEn: 'Enjoy the quiet, historic atmosphere inside.'
+      },
+      {
+        name: 'Arap Baba Türbesi', nameEn: 'Arap Baba Tomb',
+        dist: '~11,5 km', time: '19 dk', timeEn: '19 min',
+        q: 'Arap Baba Türbesi Harput',
+        desc: 'Selçuklu dönemine ait olan türbe, Harput’un en önemli manevi ve tarihi durakları arasında yer alır.',
+        descEn: 'A Seljuk-era tomb and one of Harput’s most significant spiritual and historical landmarks.',
+        tip: 'Harput merkez gezisi sırasında kolayca yürüyerek ulaşılabilir.',
+        tipEn: 'Easily reachable on foot during a walk through central Harput.'
+      },
+      {
+        name: 'Buzluk Mağarası', nameEn: 'Buzluk Ice Cave',
+        dist: '~18 km', time: '26 dk', timeEn: '26 min',
+        q: 'Buzluk Mağarası Elazığ',
+        desc: 'Jeolojik yapısı sayesinde yaz aylarında dahi içinde doğal buz sarkıtları oluşabilen ilginç bir doğa harikasıdır.',
+        descEn: 'A unique geological wonder where natural ice formations can appear even during the summer months.',
+        tip: 'Mağara içi serin olduğu için yanınıza ince bir hırka alın.',
+        tipEn: 'Bring a light jacket as it gets chilly inside the cave.'
+      },
+      {
+        name: 'Hazar Gölü (Sivrice)', nameEn: 'Lake Hazar (Sivrice)',
+        dist: '~30 km', time: '30 dk', timeEn: '30 min',
+        q: 'Hazar Gölü Sivrice Elazığ',
+        desc: 'Berrak suları, plajları ve çevresini saran dağ manzarasıyla bölgenin en gözde tektonik göl rotasıdır.',
+        descEn: 'The region’s favorite tectonic lake destination with clear waters, beaches, and surrounding mountain views.',
+        tip: 'Göl kıyısında çay ve gün batımı keyfi yapabilirsiniz.',
+        tipEn: 'Relax with tea by the shore at sunset.'
+      },
+      {
+        name: 'Hazarbaba Kayak Merkezi', nameEn: 'Hazarbaba Ski Center',
+        dist: '~34 km', time: '38 dk', timeEn: '38 min',
+        q: 'Hazarbaba Kayak Merkezi Elazığ',
+        desc: 'Hazar Gölü manzarasına karşı kayak yapılabilen, kış sporları ve manzara tutkunları için popüler bir tesistir.',
+        descEn: 'A popular winter sports resort where you can ski overlooking Lake Hazar.',
+        tip: 'Kış sezonunda çıkmadan önce pist ve hava durumunu kontrol edin.',
+        tipEn: 'Check slope and weather conditions before heading up in winter.'
+      },
+      {
+        name: 'Keban Barajı ve Çırçır Şelalesi', nameEn: 'Keban Dam & Çırçır Waterfall',
+        dist: '~48 km', time: '45 dk', timeEn: '45 min',
+        q: 'Çırçır Şelalesi Keban Elazığ',
+        desc: 'Serin suları, yemyeşil doğası ve taze alabalık tesisleriyle ünlü keyifli bir günübirlik duraktır.',
+        descEn: 'A refreshing day-trip destination famous for cool waters, lush nature, and fresh trout restaurants.',
+        tip: 'Göl kenarında taze alabalık molası verebilirsiniz.',
+        tipEn: 'Enjoy a fresh trout lunch by the water.'
+      },
+      {
+        name: 'Pertek Kalesi ve Feribot İskelesi', nameEn: 'Pertek Castle & Ferry Pier',
+        dist: '~52 km', time: '55 dk', timeEn: '55 min',
+        q: 'Pertek Kalesi Tunceli Elazığ Feribot',
+        desc: 'Keban Baraj Gölü suları içinde adayı andıran konumuyla büyüleyici bir manzara sunan tarihi kaledir.',
+        descEn: 'A stunning historic castle resembling an island rising from the waters of Keban Dam Lake.',
+        tip: 'Karşıya geçiş için feribot saatlerini önceden kontrol etmeniz önerilir.',
+        tipEn: 'Check ferry schedules in advance for crossing.'
+      },
+      {
+        name: 'Golan Kaplıcaları', nameEn: 'Golan Thermal Springs',
+        dist: '~62 km', time: '60 dk', timeEn: '60 min',
+        q: 'Golan Kaplıcaları Karakoçan Elazığ',
+        desc: 'Şifalı termal suları ve doğal vadisiyle sağlık turizmi açısından öne çıkan huzurlu bir dinlenme noktasıdır.',
+        descEn: 'A peaceful wellness retreat known for its healing thermal waters and natural valley scenery.',
+        tip: 'Sabah erken saatler daha sakin bir ziyaret sağlar.',
+        tipEn: 'Early mornings offer a quieter experience.'
+      },
+      {
+        name: 'Saklıkapı ve Karaleylek Kanyonları', nameEn: 'Saklıkapı & Karaleylek Canyons',
+        dist: '~68 km', time: '65 dk', timeEn: '65 min',
+        q: 'Saklıkapı Kanyonu Baskil Elazığ',
+        desc: 'Fırat kıyısında dik kaya duvarları ve berrak sularıyla macera ve doğa fotoğrafçılığı tutkunlarının gözde rotasıdır.',
+        descEn: 'Along the Euphrates River, dramatic steep canyon walls and clear waters attract nature and photography lovers.',
+        tip: 'Yürüyüş için kaymaz tabanlı uygun ayakkabı tercih edin.',
+        tipEn: 'Wear sturdy, non-slip walking shoes.'
+      },
+      {
+        name: 'Palu Kalesi ve Murat Nehri', nameEn: 'Palu Castle & Murat River',
+        dist: '~75 km', time: '70 dk', timeEn: '70 min',
+        q: 'Palu Kalesi Elazığ',
+        desc: 'Murat Nehri kıyısında Urartu kaya mezarları, kitabeler ve tarihi köprü manzarasıyla öne çıkan köklü bir yerleşimdir.',
+        descEn: 'An ancient site overlooking the Murat River featuring Urartian rock tombs, inscriptions, and a historic bridge.',
+        tip: 'Tarihi dokuyu rahat gezmek için yarım gün ayırabilirsiniz.',
+        tipEn: 'Set aside half a day to explore comfortably.'
+      }
     ];
 
-    // Sıra numaralı görsel yükleyici (./1.jpg -> ./1.jpeg -> ./1.png -> ./elazig-gezilecek-yerler.jpg)
     function placeImgTag(num, altText, cls) {
       return `<img src="./${num}.jpg" alt="${altText}" class="${cls}" data-step="0" onerror="
         const s = parseInt(this.dataset.step || '0');
@@ -381,7 +503,7 @@
       if (tab === 'rooms') {
         container.innerHTML = `
           <div class="bg-[#7A0F28]/5 border gold-border rounded-2xl p-3 text-center mb-3">
-            <p class="text-xs font-bold text-[#4A0818]">Toplam 142 Oda • 14 Süit • 7 Oda Tipi</p>
+            <p class="text-xs font-bold text-[#4A0818]">${currentLang === 'tr' ? 'Toplam 142 Oda • 14 Süit • 7 Oda Tipi' : '142 Rooms • 14 Suites • 7 Room Types'}</p>
           </div>
           <div class="space-y-2.5">
             ${ROOM_TYPES.map(r => `
@@ -395,7 +517,7 @@
       } else if (tab === 'halls') {
         container.innerHTML = `
           <div class="bg-[#7A0F28]/5 border gold-border rounded-2xl p-3 text-center mb-3">
-            <p class="text-xs font-bold text-[#4A0818]">7 Adet Toplantı, Kongre ve Davet Salonu</p>
+            <p class="text-xs font-bold text-[#4A0818]">${currentLang === 'tr' ? '7 Adet Toplantı, Kongre ve Davet Salonu' : '7 Meeting, Congress & Event Halls'}</p>
           </div>
           <div class="space-y-2.5">
             ${HALLS.map(h => `
@@ -416,15 +538,15 @@
               <div class="w-9 h-9 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center shrink-0"><i data-lucide="waves" class="w-4 h-4"></i></div>
               <div class="text-xs">
                 <div class="flex items-center gap-2">
-                  <h4 class="font-bold text-[#4A0818]">Açık Yüzme Havuzu</h4>
-                  <span class="text-[10px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">Sezonluk</span>
+                  <h4 class="font-bold text-[#4A0818]">${currentLang === 'tr' ? 'Açık Yüzme Havuzu' : 'Outdoor Swimming Pool'}</h4>
+                  <span class="text-[10px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">${currentLang === 'tr' ? 'Sezonluk' : 'Seasonal'}</span>
                 </div>
-                <p class="text-gray-600 mt-0.5">Yaz sezonunda misafirlerimizin kullanımına açık, ferah havuz ve güneşlenme alanı.</p>
+                <p class="text-gray-600 mt-0.5">${currentLang === 'tr' ? 'Yaz sezonunda misafirlerimizin kullanımına açık, ferah havuz ve güneşlenme alanı.' : 'Open during the summer season for our guests to enjoy swimming and sunbathing.'}</p>
               </div>
             </div>
             <div class="bg-white rounded-2xl p-4 border gold-border shadow-sm flex items-start gap-3">
               <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0"><i data-lucide="flame" class="w-4 h-4"></i></div>
-              <div class="text-xs"><h4 class="font-bold text-[#4A0818]">Türk Hamamı & Sauna</h4><p class="text-gray-600 mt-0.5">Geleneksel hamam kültürü ve sıcak sauna ile yorgunluğunuzu atın.</p></div>
+              <div class="text-xs"><h4 class="font-bold text-[#4A0818]">${currentLang === 'tr' ? 'Türk Hamamı & Sauna' : 'Turkish Bath & Sauna'}</h4><p class="text-gray-600 mt-0.5">${currentLang === 'tr' ? 'Geleneksel hamam kültürü ve sıcak sauna ile yorgunluğunuzu atın.' : 'Relax with traditional Turkish bath culture and our warm sauna.'}</p></div>
             </div>
           </div>
         `;
@@ -452,25 +574,31 @@
     function renderPlaceDetail(index) {
       const p = PLACES[index];
       const num = index + 1;
-      openModal(p.name, `
-        <button id="back-to-places" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#7A0F28] bg-[#7A0F28]/10 px-3 py-1.5 rounded-full active:scale-95 cursor-pointer">
-          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Tüm Mekanlara Dön
+      const isEn = currentLang === 'en';
+      const title = isEn ? p.nameEn : p.name;
+      const time = isEn ? p.timeEn : p.time;
+      const desc = isEn ? p.descEn : p.desc;
+      const tip = isEn ? p.tipEn : p.tip;
+
+      openModal(title, `
+        <button id="back-to-places" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#7A0F28] bg-[#7A0F28]/10 px-3 py-1.5 rounded-full active:scale-95">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> ${isEn ? 'Back to all places' : 'Tüm Mekanlara Dön'}
         </button>
 
         <div class="bg-white rounded-2xl overflow-hidden border gold-border shadow-sm">
-          ${placeImgTag(num, p.name, 'w-full h-48 object-cover')}
+          ${placeImgTag(num, title, 'w-full h-48 object-cover')}
           <div class="p-4 space-y-3">
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="text-[11px] font-bold bg-[#7A0F28]/10 text-[#7A0F28] px-2.5 py-1 rounded-full">📍 Otele ${p.dist}</span>
-              <span class="text-[11px] font-bold bg-[#C8963E]/15 text-[#9a6f25] px-2.5 py-1 rounded-full">🚗 Yaklaşık ${p.time}</span>
+              <span class="text-[11px] font-bold bg-[#7A0F28]/10 text-[#7A0F28] px-2.5 py-1 rounded-full">📍 ${isEn ? 'From Hotel:' : 'Otele'} ${p.dist}</span>
+              <span class="text-[11px] font-bold bg-[#C8963E]/15 text-[#9a6f25] px-2.5 py-1 rounded-full">🚗 ${isEn ? 'Approx.' : 'Yaklaşık'} ${time}</span>
             </div>
-            <h4 class="text-base font-extrabold text-[#4A0818] leading-snug">${num}. ${p.name}</h4>
-            <p class="text-xs text-gray-600 leading-relaxed">${p.desc}</p>
+            <h4 class="text-base font-extrabold text-[#4A0818] leading-snug">${num}. ${title}</h4>
+            <p class="text-xs text-gray-600 leading-relaxed">${desc}</p>
             <div class="bg-[#F8F5F0] border gold-border rounded-xl p-3 text-xs text-[#7A0F28] font-medium">
-              💡 <strong>Ziyaret İpucu:</strong> ${p.tip}
+              💡 <strong>${isEn ? 'Visit Tip:' : 'Ziyaret İpucu:'}</strong> ${tip}
             </div>
             <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.q)}" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 w-full bg-[#7A0F28] text-white py-3 rounded-xl text-xs font-bold shadow-md active:scale-95 transition">
-              <i data-lucide="navigation" class="w-4 h-4"></i> Google Haritalar'da Yol Tarifi Al
+              <i data-lucide="navigation" class="w-4 h-4"></i> ${isEn ? 'Get Directions on Google Maps' : "Google Haritalar'da Yol Tarifi Al"}
             </a>
           </div>
         </div>
@@ -479,13 +607,14 @@
     }
 
     function renderModal(id) {
+      const isEn = currentLang === 'en';
       if (id === 'modal-hotel') {
-        openModal(currentLang === 'tr' ? 'Otel Bilgileri' : 'Hotel Info', `
+        openModal(isEn ? 'Hotel Info' : 'Otel Bilgileri', `
           <div class="grid grid-cols-4 gap-1.5 mb-3">
-            <button class="hotel-tab-btn tab-btn active bg-white border gold-border rounded-xl py-2 text-[11px] font-bold text-[#4A0818] cursor-pointer" data-tab="rooms">Odalar</button>
-            <button class="hotel-tab-btn tab-btn bg-white border gold-border rounded-xl py-2 text-[11px] font-bold text-[#4A0818] cursor-pointer" data-tab="halls">Salonlar</button>
-            <button class="hotel-tab-btn tab-btn bg-white border gold-border rounded-xl py-2 text-[11px] font-bold text-[#4A0818] cursor-pointer" data-tab="spa">SPA</button>
-            <button class="hotel-tab-btn tab-btn bg-white border gold-border rounded-xl py-2 text-[11px] font-bold text-[#4A0818] cursor-pointer" data-tab="contact">İletişim</button>
+            <button class="hotel-tab-btn tab-btn active bg-white border gold-border rounded-xl py-2 text-[11px] font-bold text-[#4A0818]" data-tab="rooms">${isEn ? 'Rooms' : 'Odalar'}</button>
+            <button class="hotel-tab-btn tab-btn bg-white border gold-border rounded-xl py-2 text-[11px] font-bold text-[#4A0818]" data-tab="halls">${isEn ? 'Halls' : 'Salonlar'}</button>
+            <button class="hotel-tab-btn tab-btn bg-white border gold-border rounded-xl py-2 text-[11px] font-bold text-[#4A0818]" data-tab="spa">SPA</button>
+            <button class="hotel-tab-btn tab-btn bg-white border gold-border rounded-xl py-2 text-[11px] font-bold text-[#4A0818]" data-tab="contact">${isEn ? 'Contact' : 'İletişim'}</button>
           </div>
           <div id="hotel-tab-content"></div>
         `);
@@ -495,27 +624,27 @@
         renderHotelTab('rooms');
 
       } else if (id === 'modal-breakfast') {
-        openModal(currentLang === 'tr' ? 'Kahvaltı Saatleri' : 'Breakfast Hours', `
+        openModal(isEn ? 'Breakfast Hours' : 'Kahvaltı Saatleri', `
           <div class="bg-white rounded-2xl p-5 border gold-border text-center space-y-4 shadow-sm">
             <div class="w-12 h-12 rounded-2xl bg-[#C8963E]/15 text-[#9a6f25] mx-auto flex items-center justify-center"><i data-lucide="coffee" class="w-6 h-6"></i></div>
             <div>
               <p class="text-xs font-bold uppercase tracking-widest text-[#7A0F28]">Lobi Restaurant</p>
-              <p class="text-[11px] text-gray-500 mt-0.5">${currentLang === 'tr' ? 'Zengin açık büfe kahvaltı servisi' : 'Open buffet breakfast service'}</p>
+              <p class="text-[11px] text-gray-500 mt-0.5">${isEn ? 'Open buffet breakfast service' : 'Zengin açık büfe kahvaltı servisi'}</p>
             </div>
             <div class="grid grid-cols-2 gap-3 text-xs">
               <div class="bg-[#F8F5F0] border gold-border rounded-2xl p-3.5">
-                <p class="text-gray-500 font-medium">${currentLang === 'tr' ? 'Hafta İçi' : 'Weekdays'}</p>
+                <p class="text-gray-500 font-medium">${isEn ? 'Weekdays' : 'Hafta İçi'}</p>
                 <p class="text-base font-extrabold text-[#4A0818] mt-1">06:30 – 10:00</p>
               </div>
               <div class="bg-[#F8F5F0] border gold-border rounded-2xl p-3.5">
-                <p class="text-gray-500 font-medium">${currentLang === 'tr' ? 'Hafta Sonu' : 'Weekends'}</p>
+                <p class="text-gray-500 font-medium">${isEn ? 'Weekends' : 'Hafta Sonu'}</p>
                 <p class="text-base font-extrabold text-[#4A0818] mt-1">06:30 – 11:00</p>
               </div>
             </div>
             <div class="bg-[#7A0F28]/5 border border-[#7A0F28]/20 rounded-2xl p-3.5 flex items-center justify-center gap-2.5">
               <div class="w-8 h-8 rounded-full bg-[#7A0F28] text-white flex items-center justify-center shrink-0"><i data-lucide="phone" class="w-4 h-4"></i></div>
               <div class="text-left">
-                <p class="text-[11px] text-gray-500 font-medium">${currentLang === 'tr' ? 'Sipariş için Restaurant Dahili' : 'Restaurant Ext. for Orders'}</p>
+                <p class="text-[11px] text-gray-500 font-medium">${isEn ? 'Restaurant Ext. for Orders' : 'Sipariş için Restaurant Dahili'}</p>
                 <p class="text-base font-extrabold text-[#7A0F28] leading-tight">271</p>
               </div>
             </div>
@@ -523,7 +652,7 @@
         `);
 
       } else if (id === 'modal-wifi') {
-        openModal('Wi-Fi', currentLang === 'tr' ? `
+        openModal('Wi-Fi', !isEn ? `
           <div class="bg-white rounded-2xl p-5 border gold-border text-center space-y-4 shadow-sm">
             <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 mx-auto flex items-center justify-center"><i data-lucide="wifi" class="w-6 h-6"></i></div>
             <div>
@@ -553,23 +682,25 @@
       } else if (id === 'modal-places') {
         const listHtml = PLACES.map((p, idx) => {
           const num = idx + 1;
+          const title = isEn ? p.nameEn : p.name;
+          const time = isEn ? p.timeEn : p.time;
           return `
-            <button data-place-index="${idx}" class="place-item w-full text-left bg-white rounded-2xl p-2.5 border gold-border shadow-sm flex items-center gap-3 active:scale-[0.98] transition cursor-pointer">
+            <button data-place-index="${idx}" class="place-item w-full text-left bg-white rounded-2xl p-2.5 border gold-border shadow-sm flex items-center gap-3 active:scale-[0.98] transition">
               <div class="w-14 h-14 rounded-xl overflow-hidden shrink-0 bg-[#4A0818]/10 relative">
-                ${placeImgTag(num, p.name, 'w-full h-full object-cover')}
+                ${placeImgTag(num, title, 'w-full h-full object-cover')}
                 <span class="absolute top-1 left-1 text-[9px] font-bold text-white bg-[#7A0F28]/90 w-4 h-4 rounded-full inline-flex items-center justify-center">${num}</span>
               </div>
               <div class="min-w-0 flex-1">
-                <h4 class="font-bold text-[#4A0818] text-sm truncate">${p.name}</h4>
-                <p class="text-[11px] text-gray-500 mt-0.5">Otele ${p.dist} • ${p.time} • Detaylar</p>
+                <h4 class="font-bold text-[#4A0818] text-sm truncate">${title}</h4>
+                <p class="text-[11px] text-gray-500 mt-0.5">${isEn ? 'From hotel' : 'Otele'} ${p.dist} • ${time} • ${isEn ? 'Details' : 'Detaylar'}</p>
               </div>
               <i data-lucide="chevron-right" class="w-4 h-4 text-[#C8963E] shrink-0 mr-1"></i>
             </button>
           `;
         }).join('');
 
-        openModal(currentLang === 'tr' ? 'Elazığ Gezilecek Yerler' : 'Elazığ Guide', `
-          <img src="./elazig-gezilecek-yerler.jpg" onerror="this.onerror=null;this.src='./elazig-gezilecek-yerler.jpeg';" class="w-full h-36 object-cover rounded-2xl shadow-sm" alt="Elazığ Gezilecek Yerler" />
+        openModal(isEn ? 'Elazığ Guide' : 'Elazığ Gezilecek Yerler', `
+          <img src="./elazig-gezilecek-yerler.jpg" onerror="this.onerror=null;this.src='./elazig-gezilecek-yerler.jpeg';" class="w-full h-36 object-cover rounded-2xl shadow-sm" />
           <div class="space-y-2.5">${listHtml}</div>
         `);
 
@@ -578,39 +709,49 @@
         });
 
       } else if (id === 'modal-avm') {
-        openModal('Akgün AVM', `
+        openModal(isEn ? 'Akgün Mall' : 'Akgün AVM', `
           <div class="flex gap-2">
-            <input id="avm-search" type="text" placeholder="${currentLang === 'tr' ? 'Mağaza ara...' : 'Search store...'}" class="flex-1 px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs outline-none focus:border-[#7A0F28] bg-white" />
+            <input id="avm-search" type="text" placeholder="${isEn ? 'Search store or category...' : 'Mağaza veya sektör ara...'}" class="flex-1 px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs outline-none focus:border-[#7A0F28] bg-white" />
             <a href="https://www.akgunavm.com/magazalar.php" target="_blank" rel="noopener" class="px-3.5 py-2.5 rounded-xl bg-[#7A0F28] text-white text-xs font-bold flex items-center gap-1">
               <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Web
             </a>
           </div>
-          <div id="avm-grid" class="flex flex-wrap gap-2">
-            ${DEFAULT_STORES.map(s => `<span class="store-chip bg-white border gold-border px-3 py-1.5 rounded-xl text-[11px] font-semibold text-[#4A0818] shadow-sm">${s}</span>`).join('')}
+          <div id="avm-list" class="space-y-2">
+            ${AVM_STORES.map(s => `
+              <div class="store-row bg-white border gold-border rounded-xl px-3 py-2.5 flex items-center justify-between gap-3 shadow-sm">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="w-8 h-8 rounded-lg bg-[#7A0F28]/8 text-[#7A0F28] flex items-center justify-center shrink-0">
+                    <i data-lucide="${s.icon}" class="w-4 h-4"></i>
+                  </div>
+                  <span class="text-xs font-bold text-[#4A0818] truncate">${s.name}</span>
+                </div>
+                <span class="text-[10px] font-semibold bg-[#F8F5F0] border gold-border text-[#9a6f25] px-2 py-0.5 rounded-full whitespace-nowrap shrink-0">${isEn ? s.catEn : s.cat}</span>
+              </div>
+            `).join('')}
           </div>
         `);
         document.getElementById('avm-search').addEventListener('input', (e) => {
           const val = e.target.value.toLowerCase();
-          document.querySelectorAll('.store-chip').forEach(chip => {
-            chip.style.display = chip.textContent.toLowerCase().includes(val) ? '' : 'none';
+          document.querySelectorAll('.store-row').forEach(row => {
+            row.style.display = row.textContent.toLowerCase().includes(val) ? '' : 'none';
           });
         });
 
       } else if (id === 'modal-events') {
-        openModal(currentLang === 'tr' ? 'Etkinliklerimiz' : 'Events', `
+        openModal(isEn ? 'Events' : 'Etkinliklerimiz', `
           <div class="bg-white rounded-2xl p-6 border gold-border text-center space-y-4 shadow-sm">
             <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] text-white mx-auto flex items-center justify-center shadow-lg">
               <i data-lucide="instagram" class="w-8 h-8"></i>
             </div>
             <div>
               <h4 class="text-base font-extrabold text-[#4A0818]">@akgun_elazig_hotel</h4>
-              <p class="text-xs text-gray-500 mt-1">${currentLang === 'tr' ? 'Güncel konser, davet ve etkinlik afişlerimizi görmek için' : 'View our latest concerts and event announcements on Instagram'}</p>
+              <p class="text-xs text-gray-500 mt-1">${isEn ? 'View our latest concerts and event announcements on Instagram' : 'Güncel konser, davet ve etkinlik afişlerimizi görmek için'}</p>
             </div>
             <a href="https://www.instagram.com/akgun_elazig_hotel/" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 w-full bg-gradient-to-r from-[#dc2743] to-[#bc1888] text-white py-3.5 rounded-2xl text-xs font-bold shadow-md active:scale-95 transition">
               <i data-lucide="instagram" class="w-4 h-4"></i>
-              <span>${currentLang === 'tr' ? 'Instagram Sayfasını Aç' : 'Open Instagram Page'}</span>
+              <span>${isEn ? 'Open Instagram Page' : 'Instagram Sayfasını Aç'}</span>
             </a>
-            <p class="text-[11px] text-gray-400 font-medium">${currentLang === 'tr' ? 'instagramdan takip edebilirsiniz' : 'follow us on instagram'}</p>
+            <p class="text-[11px] text-gray-400 font-medium">${isEn ? 'follow us on instagram' : 'instagramdan takip edebilirsiniz'}</p>
           </div>
         `);
       }
