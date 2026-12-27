@@ -67,34 +67,34 @@
   <div id="main-app" class="flex-1 flex flex-col max-w-md mx-auto w-full bg-[#F8F5F0] shadow-2xl min-h-screen relative">
     
     <!-- ÜST HERO ALANI -->
-    <header class="hero-bg text-white px-5 pt-6 pb-6 rounded-b-3xl shadow-lg relative overflow-hidden">
-      <div class="absolute inset-0 bg-gradient-to-b from-black/45 via-[#4A0818]/72 to-[#7A0F28]/94 pointer-events-none"></div>
+    <header class="hero-bg text-white px-5 pt-4 pb-4 rounded-b-3xl shadow-lg relative overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-[#4A0818]/78 to-[#7A0F28]/95 pointer-events-none"></div>
       
-      <div class="relative z-10 flex items-center justify-between gap-2 mb-5">
+      <div class="relative z-10 flex items-center justify-between gap-2 mb-3.5">
         <div class="flex items-center gap-3 min-w-0">
           <div class="w-14 h-12 shrink-0 flex items-center justify-center">
             <img src="./akgun-logo.png?v=20261228" onerror="this.onerror=null;this.src='./akgun-logo.jpg?v=20261228';" alt="Akgün Elazığ Hotel" class="akgun-emblem drop-shadow-md" />
           </div>
           <div class="min-w-0">
-            <span class="inline-block text-[10px] font-bold tracking-[0.18em] uppercase text-[#F4D99F] bg-white/10 border border-[#F4D99F]/30 px-2 py-0.5 rounded-full mb-1" data-i18n="appBadge">MİSAFİR ASİSTANI</span>
-            <h1 class="text-base font-extrabold tracking-wide text-white leading-tight truncate">Akgün Elazığ Hotel</h1>
+            <span class="inline-block text-[10.5px] font-extrabold tracking-[0.16em] uppercase text-[#FFE8B3] bg-[#4A0818]/85 border border-[#F4D99F]/70 px-2.5 py-0.5 rounded-full mb-1 shadow-sm" data-i18n="appBadge">MİSAFİR ASİSTANI</span>
+            <h1 class="text-base font-extrabold tracking-wide text-white leading-tight truncate drop-shadow-sm">Akgün Elazığ Hotel</h1>
             <p class="text-[12px] font-semibold tracking-wider text-[#F4D99F] mt-0.5 truncate" data-i18n="slogan">Anadolu'nun Lüksü</p>
           </div>
         </div>
 
-        <button id="lang-toggle" class="px-3 h-8 rounded-full bg-[#C8963E] text-[#3A0512] text-xs font-bold shadow-md active:scale-95 shrink-0">
+        <button id="lang-toggle" class="px-3.5 h-8 rounded-full bg-[#7A0F28] hover:bg-[#5E0B1F] text-[#FFFFFF] border border-[#F4D99F]/85 text-xs font-extrabold tracking-wider shadow-md active:scale-95 shrink-0 transition">
           EN
         </button>
       </div>
 
-      <!-- Hızlı Erişim Butonları -->
+      <!-- Hızlı Erişim Butonları (Yukarı kaydırıldı, sadece üst ve alt boşluk hafifçe küçültüldü) -->
       <div class="relative z-10 grid grid-cols-2 gap-2.5">
-        <a href="https://www.akgunelazighotel.com" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 rounded-xl py-2.5 px-3 text-xs font-semibold transition">
+        <a href="https://www.akgunelazighotel.com" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 rounded-xl py-1.5 px-3 text-xs font-semibold transition">
           <i data-lucide="globe" class="w-4 h-4 text-[#F4D99F]"></i>
           <span data-i18n="websiteBtn">Web Sitesi</span>
         </a>
-        <a href="https://akgun.webteknoyazilim.com/satis_noktasi_urun_listesi.php?satis_noktasi=1" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 bg-[#C8963E] hover:bg-[#b58432] text-[#2c040e] rounded-xl py-2.5 px-3 text-xs font-bold shadow transition">
-          <i data-lucide="utensils" class="w-4 h-4"></i>
+        <a href="https://akgun.webteknoyazilim.com/satis_noktasi_urun_listesi.php?satis_noktasi=1" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 bg-[#7A0F28] hover:bg-[#5E0B1F] text-white border border-[#F4D99F]/75 rounded-xl py-1.5 px-3 text-xs font-bold shadow-md transition">
+          <i data-lucide="utensils" class="w-4 h-4 text-[#F4D99F]"></i>
           <span data-i18n="menuBtn">QR Menü</span>
         </a>
       </div>
@@ -289,7 +289,6 @@
       { name: 'Keban Salonu', cap: '30 Kişi', type: 'VIP Yönetim Kurulu Toplantısı' }
     ];
 
-    // Sektör ikonlarıyla düzenli Akgün AVM mağaza listesi (Alfabetik)
     const AVM_STORES = [
       { name: 'Acı Kahve & Harput Dibek', icon: 'coffee', cat: 'Kafe', catEn: 'Cafe' },
       { name: 'AYD STYLE', icon: 'shirt', cat: 'Giyim', catEn: 'Fashion' },
