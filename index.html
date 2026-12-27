@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Akgün Elazığ Hotel — Misafir Asistanı</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --burgundy: #7A0F28;
+      --burgundy-dark: #4A0818;
+      --gold: #C8963E;
+      --gold-light: #F4D99F;
+      --cream: #F8F5F0;
+    }
+    body {
+      background-color: #EFEAE2;
+      color: #1f1f1f;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .akgun-emblem {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+    }
+    .hero-bg {
+      background-image: url('./hotel-gece.jpg');
+      background-color: var(--burgundy-dark);
+      background-size: cover;
+      background-position: center;
+    }
+    .gold-border {
+      border-color: rgba(200, 150, 62, 0.35);
+    }
+    .card-btn {
+      background: #FFFFFF;
+      border: 1px solid rgba(200, 150, 62, 0.32);
+      border-radius: 1.15rem;
+      box-shadow: 0 4px 14px rgba(74, 8, 24, 0.05);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card-btn:active {
+      transform: scale(0.97);
+    }
+    .tab-btn {
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active {
+      background-color: #7A0F28;
+      color: #FFFFFF;
+      border-color: #7A0F28;
+      box-shadow: 0 4px 10px rgba(122, 15, 40, 0.2);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ANA UYGULAMA (Doğrudan Açılır) -->
+  <div id="main-app" class="flex-1 flex flex-col max-w-md mx-auto w-full bg-[#F8F5F0] shadow-2xl min-h-screen relative">
+    
+    <!-- ÜST HERO ALANI -->
+    <header class="hero-bg text-white px-5 pt-6 pb-6 rounded-b-3xl shadow-lg relative overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-b from-black/45 via-[#4A0818]/72 to-[#7A0F28]/94 pointer-events-none"></div>
+      
+      <div class="relative z-10 flex items-center justify-between gap-2 mb-5">
+        <div class="flex items-center gap-3 min-w-0">
+          <!-- Oval Logo -->
+          <div class="w-14 h-12 shrink-0 flex items-center justify-center">
+            <img
+              src="./akgun-logo.png?v=20261228"
+              onerror="this.onerror=null;this.src='./akgun-logo.jpg?v=20261228';"
+              alt="Akgün Elazığ Hotel"
+              class="akgun-emblem drop-shadow-md"
+            />
+          </div>
+          <!-- Başlık, Rozet ve Slogan -->
+          <div class="min-w-0">
+            <span class="inline-block text-[10px] font-bold tracking-[0.18em] uppercase text-[#F4D99F] bg-white/10 border border-[#F4D99F]/30 px-2 py-0.5 rounded-full mb-1" data-i18n="appBadge">MİSAFİR ASİSTANI</span>
+            <h1 class="text-base font-extrabold tracking-wide text-white leading-tight truncate">Akgün Elazığ Hotel</h1>
+            <p class="text-[12px] font-semibold tracking-wider text-[#F4D99F] mt-0.5 truncate" data-i18n="slogan">Anadolu'nun Lüksü</p>
+          </div>
+        </div>
+
+        <!-- TR / EN Dil Değiştirici -->
+        <button id="lang-toggle" class="px-3 h-8 rounded-full bg-[#C8963E] text-[#3A0512] text-xs font-bold shadow-md active:scale-95 shrink-0 cursor-pointer">
+          EN
+        </button>
+      </div>
+
+      <!-- Hızlı Erişim Butonları -->
+      <div class="relative z-10 grid grid-cols-2 gap-2.5">
+        <a href="https://www.akgunelazighotel.com" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 rounded-xl py-2.5 px-3 text-xs font-semibold transition">
+          <i data-lucide="globe" class="w-4 h-4 text-[#F4D99F]"></i>
+          <span data-i18n="websiteBtn">Web Sitesi</span>
+        </a>
+        <a href="https://akgun.webteknoyazilim.com/satis_noktasi_urun_listesi.php?satis_noktasi=1" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 bg-[#C8963E] hover:bg-[#b58432] text-[#2c040e] rounded-xl py-2.5 px-3 text-xs font-bold shadow transition">
+          <i data-lucide="utensils" class="w-4 h-4"></i>
+          <span data-i18n="menuBtn">QR Menü</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- KEŞFET KARTLARI -->
+    <main class="flex-1 p-4 space-y-3.5">
+      <div class="grid grid-cols-2 gap-3">
+        
+        <!-- Otel Bilgileri -->
+        <button data-modal="modal-hotel" class="card-btn p-4 flex flex-col items-start gap-2.5 text-left cursor-pointer">
+          <div class="w-10 h-10 rounded-xl bg-[#7A0F28]/10 text-[#7A0F28] flex items-center justify-center">
+            <i data-lucide="building-2" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="text-sm font-bold text-[#4A0818]" data-i18n="cardHotel">Otel Bilgileri</h2>
+            <p class="text-[11px] text-gray-500 mt-0.5" data-i18n="cardHotelSub">Odalar, salonlar & SPA</p>
+          </div>
+        </button>
+
+        <!-- Kahvaltı -->
+        <button data-modal="modal-breakfast" class="card-btn p-4 flex flex-col items-start gap-2.5 text-left cursor-pointer">
+          <div class="w-10 h-10 rounded-xl bg-[#C8963E]/15 text-[#9a6f25] flex items-center justify-center">
+            <i data-lucide="coffee" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="text-sm font-bold text-[#4A0818]" data-i18n="cardBreakfast">Kahvaltı</h2>
+            <p class="text-[11px] text-gray-500 mt-0.5" data-i18n="cardBreakfastSub">Lobi Restaurant • Dahili: 271</p>
+          </div>
+        </button>
+
+        <!-- Wi-Fi -->
+        <button data-modal="modal-wifi" class="card-btn p-4 flex flex-col items-start gap-2.5 text-left cursor-pointer">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+            <i data-lucide="wifi" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="text-sm font-bold text-[#4A0818]" data-i18n="cardWifi">Wi-Fi</h2>
+            <p class="text-[11px] text-gray-500 mt-0.5" data-i18n="cardWifiSub">Ücretsiz kablosuz ağ</p>
+          </div>
+        </button>
+
+        <!-- Restaurant QR Menü -->
+        <a href="https://akgun.webteknoyazilim.com/satis_noktasi_urun_listesi.php?satis_noktasi=1" target="_blank" rel="noopener" class="card-btn p-4 flex flex-col items-start gap-2.5 text-left">
+          <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center">
+            <i data-lucide="book-open" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="text-sm font-bold text-[#4A0818]" data-i18n="cardMenu">Restaurant QR Menü</h2>
+            <p class="text-[11px] text-gray-500 mt-0.5" data-i18n="cardMenuSub">Dijital yemek listesi</p>
+          </div>
+        </a>
+
+        <!-- ELAZIĞ GEZİLECEK YERLER (Büyük Kapaklı) -->
+        <button data-modal="modal-places" class="col-span-2 card-btn overflow-hidden text-left cursor-pointer">
+          <div class="h-40 w-full relative bg-[#4A0818]">
+            <img
+              src="./elazig-gezilecek-yerler.jpg"
+              onerror="this.onerror=null;this.src='./elazig-gezilecek-yerler.jpeg';"
+              alt="Elazığ Gezilecek Yerler"
+              class="w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent flex items-end p-4">
+              <div class="text-white">
+                <h2 class="text-lg font-bold leading-tight" data-i18n="cardPlaces">Elazığ Gezilecek Yerler</h2>
+                <p class="text-xs text-white/90 mt-0.5" data-i18n="cardPlacesSub">16 tarihi ve doğal rota • Detay & yol tarifi</p>
+              </div>
+            </div>
+          </div>
+        </button>
+
+        <!-- Akgün AVM -->
+        <button data-modal="modal-avm" class="card-btn p-4 flex flex-col items-start gap-2.5 text-left cursor-pointer">
+          <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="text-sm font-bold text-[#4A0818]" data-i18n="cardAvm">Akgün AVM</h2>
+            <p class="text-[11px] text-gray-500 mt-0.5" data-i18n="cardAvmSub">29 mağaza tek ekranda</p>
+          </div>
+        </button>
+
+        <!-- Etkinliklerimiz (Instagram) -->
+        <button data-modal="modal-events" class="card-btn p-4 flex flex-col items-start gap-2.5 text-left cursor-pointer">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] text-white flex items-center justify-center shadow-sm">
+            <i data-lucide="instagram" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="text-sm font-bold text-[#4A0818]" data-i18n="cardEvents">Etkinliklerimiz</h2>
+            <p class="text-[10.5px] text-gray-500 mt-0.5 leading-tight" data-i18n="cardEventsSub">instagramdan takip edebilirsiniz</p>
+          </div>
+        </button>
+
+      </div>
+
+      <!-- İLETİŞİM BUTONLARI -->
+      <div class="grid grid-cols-2 gap-3 pt-1">
+        <a href="https://wa.me/905302480245" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 bg-[#1e8e4e] hover:bg-[#197841] text-white py-3.5 rounded-2xl text-xs font-bold shadow-md active:scale-95 transition">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>WhatsApp</span>
+        </a>
+        <a href="tel:+905302480245" class="flex items-center justify-center gap-2 bg-[#7A0F28] hover:bg-[#630c20] text-white py-3.5 rounded-2xl text-xs font-bold shadow-md active:scale-95 transition">
+          <i data-lucide="phone-call" class="w-4 h-4"></i>
+          <span data-i18n="callBtn">Resepsiyonu Ara</span>
+        </a>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="px-4 py-5 text-center border-t border-gray-200/70 bg-white/70">
+      <div class="w-16 h-10 mx-auto mb-2 flex items-center justify-center">
+        <img
+          src="./akgun-logo.png?v=20261228"
+          onerror="this.onerror=null;this.src='./akgun-logo.jpg?v=20261228';"
+          alt="Akgün Elazığ Hotel"
+          class="akgun-emblem"
+        />
+      </div>
+      <p class="text-[11px] text-gray-500 font-medium">Akgün Elazığ Hotel • www.akgunelazighotel.com</p>
+    </footer>
+  </div>
+
+  <!-- MODAL PENCERESİ -->
+  <div id="modal-overlay" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-[#F8F5F0] w-full max-w-md max-h-[89vh] rounded-t-3xl sm:rounded-3xl overflow-hidden flex flex-col shadow-2xl">
+      <div class="bg-[#7A0F28] text-white px-5 py-4 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-6 flex items-center justify-center shrink-0">
+            <img
+              src="./akgun-logo.png?v=20261228"
+              onerror="this.onerror=null;this.src='./akgun-logo.jpg?v=20261228';"
+              alt=""
+              class="akgun-emblem"
+            />
+          </div>
+          <h3 id="modal-title" class="text-sm font-bold tracking-wide truncate"></h3>
+        </div>
+        <button id="modal-close" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center active:scale-95 shrink-0 cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="modal-body" class="p-5 overflow-y-auto flex-1 space-y-4 text-sm text-gray-700"></div>
+    </div>
+  </div>
+
+  <script>
+    // Çift Dilli Metinler (TR / EN)
+    const I18N = {
+      tr: {
+        appBadge: 'MİSAFİR ASİSTANI',
+        slogan: "Anadolu'nun Lüksü",
+        websiteBtn: 'Web Sitesi',
+        menuBtn: 'QR Menü',
+        cardHotel: 'Otel Bilgileri',
+        cardHotelSub: 'Odalar, salonlar & SPA',
+        cardBreakfast: 'Kahvaltı',
+        cardBreakfastSub: 'Lobi Restaurant • Dahili: 271',
+        cardWifi: 'Wi-Fi',
+        cardWifiSub: 'Ücretsiz kablosuz ağ',
+        cardMenu: 'Restaurant QR Menü',
+        cardMenuSub: 'Dijital yemek listesi',
+        cardPlaces: 'Elazığ Gezilecek Yerler',
+        cardPlacesSub: '16 tarihi ve doğal rota • Detay & yol tarifi',
+        cardAvm: 'Akgün AVM',
+        cardAvmSub: '29 mağaza tek ekranda',
+        cardEvents: 'Etkinliklerimiz',
+        cardEventsSub: 'instagramdan takip edebilirsiniz',
+        callBtn: 'Resepsiyonu Ara'
+      },
+      en: {
+        appBadge: 'GUEST ASSISTANT',
+        slogan: 'Luxury of Anatolia',
+        websiteBtn: 'Website',
+        menuBtn: 'QR Menu',
+        cardHotel: 'Hotel Info',
+        cardHotelSub: 'Rooms, halls & SPA',
+        cardBreakfast: 'Breakfast',
+        cardBreakfastSub: 'Lobby Restaurant • Ext: 271',
+        cardWifi: 'Wi-Fi',
+        cardWifiSub: 'Free wireless internet',
+        cardMenu: 'Restaurant QR Menu',
+        cardMenuSub: 'Digital food & drink list',
+        cardPlaces: 'Elazığ Guide',
+        cardPlacesSub: '16 historic & scenic routes • Details',
+        cardAvm: 'Akgün Mall',
+        cardAvmSub: '29 stores in one view',
+        cardEvents: 'Events',
+        cardEventsSub: 'follow us on instagram',
+        callBtn: 'Call Reception'
+      }
+    };
+
+    let currentLang = 'tr';
+
+    // Oda Tipleri (Toplam 142 oda, 14 süit)
+    const ROOM_TYPES = [
+      { name: 'Tek Kişilik Oda', features: 'Tek kişilik konforlu yatak, LCD TV, minibar, kasa, merkezi klima, ücretsiz Wi-Fi' },
+      { name: 'Çift Kişilik Oda', features: 'Geniş çift kişilik yatak, LCD TV, minibar, çay-kahve seti, özel banyo' },
+      { name: 'Çift Kişilik İki Ayrı Yataklı Oda', features: 'İki ayrı tek kişilik yatak, ergonomik çalışma alanı, minibar, ücretsiz Wi-Fi' },
+      { name: 'Suit Oda', features: 'Geniş ve ferah yaşam alanı, oturma köşesi, şık banyo ve özel ikramlar' },
+      { name: 'Aile Suit Odası', features: 'Aile konaklamaları için ideal geniş oda düzeni ve ferah kullanım alanı' },
+      { name: 'Executive Suit', features: 'Ayrı oturma salonu, geniş yatak odası, iş ve VIP konaklamalara özel konfor' },
+      { name: 'Engelli Dostu Oda', features: 'Tekerlekli sandalye erişimine uygun geniş kapı ve özel banyo tasarımı' }
+    ];
+
+    // 7 Etkinlik ve Toplantı Salonu
+    const HALLS = [
+      { name: 'Havuz Başı', cap: '1000 Kişi', type: 'Düğün, Gala & Açık Hava Daveti' },
+      { name: 'Harput Salonu', cap: '500 Kişi', type: 'Kongre, Seminer & Balo' },
+      { name: 'Altunkubbe Salonu', cap: '200 Kişi', type: 'Davet & Kurumsal Toplantı' },
+      { name: 'Hazar Salonu', cap: '120 Kişi', type: 'Eğitim & Konferans' },
+      { name: 'Fırat Salonu', cap: '100 Kişi', type: 'Seminer & Workshop' },
+      { name: 'Kürsü Başı', cap: '100 Kişi', type: 'Özel Yemek & Sunum' },
+      { name: 'Keban Salonu', cap: '30 Kişi', type: 'VIP Yönetim Kurulu Toplantısı' }
+    ];
+
+    // Akgün AVM 29 Mağaza
+    const DEFAULT_STORES = [
+      'MARKA DÜNYASI','Acı Kahve & Harput Dibek','AYD STYLE','BEBETO STAND','BLUE HOME HALI',
+      'PAÇACI AĞA','DİLEK BUJİTERİM','KUTA','GARNISH','KOTON KİDS','LE MARCO AMBAR',
+      'MİGROS','TÜTSÜ STAND','SABUN STAND','TEFAL MODAM ZÜCCACİYE','WHİTE STONE ERKEK GİYİM',
+      'STÜDYO HAYAT','EMS FİTNES','HAİR CHEF BAYAN KUAFÖRÜ','KUMPİRCİ','OVER STYLE',
+      'PİZZA CİTY','YÖREMİN MUTFAĞI ( Ev Yemekleri )','PLANET OYUN SALONU','ÇİLEK ODASI',
+      'Fİ SANAT ( Tiyatro )','FİTNESS FASHİONS','HOME BURGER','Bambi Yatak'
+    ];
+
+    // Elazığ Gezilecek Yerler (16 Rota)
+    const PLACES = [
+      { name: 'Kültür Park', dist: '~4 km', time: '8 dk', q: 'Kültür Park Elazığ', desc: 'Geniş yürüyüş parkurları, süs havuzları, yeşil alanları ve dinlenme köşeleriyle Elazığ’ın en ferah şehir parkıdır.', tip: 'Gün batımı ve akşam yürüyüşü için idealdir.' },
+      { name: 'Elazığ Arkeoloji ve Etnografya Müzesi', dist: '~4,5 km', time: '10 dk', q: 'Elazığ Arkeoloji ve Etnografya Müzesi', desc: 'Urartu, Roma, Bizans ve Osmanlı dönemlerine ait binlerce yıllık eserleri barındıran müze, Elazığ’ın zengin kültürel mirasını kronolojik olarak sunar.', tip: 'Pazartesi günleri kapalıdır; ziyaret öncesi saatleri kontrol ediniz.' },
+      { name: 'Elazığ Kapalı Çarşı', dist: '~6 km', time: '12 dk', q: 'Elazığ Kapalı Çarşı', desc: 'Orcik, pestil, dut unu, badem şekeri, peynirli ekmek ve yöresel baharatlar için şehrin en köklü ve doğru adresidir.', tip: 'Elazığ’a özgü hediyelik alışverişi için uğrayabilirsiniz.' },
+      { name: 'Harput Kalesi (Süt Kalesi)', dist: '~11 km', time: '18 dk', q: 'Harput Kalesi Elazığ', desc: 'Sarp kayalıklar üzerine kurulu tarihi kale, rivayete göre harcında su yerine süt kullanıldığı için Süt Kalesi olarak anılır. Tüm Elazığ ovasına hakim eşsiz bir manzara sunar.', tip: 'Gün batımında muhteşem fotoğraf kareleri yakalayabilirsiniz.' },
+      { name: 'Harput Ulu Camii', dist: '~11 km', time: '18 dk', q: 'Harput Ulu Camii Elazığ', desc: '1156-1157 yıllarında Artuklular döneminde yaptırılan cami, eğik tuğla minaresiyle dünyaca ünlüdür ve Anadolu’nun en eski camilerindendir.', tip: 'Harput Kalesi ve Şefik Gül Kültür Evi ile aynı rotada gezilebilir.' },
+      { name: 'Şefik Gül Kültür Evi (Harput)', dist: '~11 km', time: '18 dk', q: 'Şefik Gül Kültür Evi Harput', desc: 'Geleneksel Harput sivil mimarisinin en güzel örneklerinden biri olan tarihi konak, yöresel eşyalar ve etnografik dokusuyla müze olarak hizmet verir.', tip: 'Kısa ve keyifli bir kültür molası için çok uygundur.' },
+      { name: 'Meryem Ana Kilisesi (Harput)', dist: '~11,5 km', time: '19 dk', q: 'Harput Meryem Ana Kilisesi', desc: 'Kayalara oyulmuş duvarları ve mağara dokusuyla Anadolu’nun en eski Süryani inanç yapılarından biridir.', tip: 'İç mekanın sessiz ve tarihi atmosferini deneyimleyin.' },
+      { name: 'Arap Baba Türbesi', dist: '~11,5 km', time: '19 dk', q: 'Arap Baba Türbesi Harput', desc: 'Selçuklu dönemine ait olan türbe, Harput’un en önemli manevi ve tarihi durakları arasında yer alır.', tip: 'Harput merkez gezisi sırasında kolayca yürüyerek ulaşılabilir.' },
+      { name: 'Buzluk Mağarası', dist: '~18 km', time: '26 dk', q: 'Buzluk Mağarası Elazığ', desc: 'Jeolojik yapısı sayesinde yaz aylarında dahi içinde doğal buz sarkıtları oluşabilen ilginç bir doğa harikasıdır.', tip: 'Mağara içi serin olduğu için yanınıza ince bir hırka alın.' },
+      { name: 'Hazar Gölü (Sivrice)', dist: '~30 km', time: '30 dk', q: 'Hazar Gölü Sivrice Elazığ', desc: 'Berrak suları, plajları ve çevresini saran dağ manzarasıyla bölgenin en gözde tektonik göl rotasıdır.', tip: 'Göl kıyısında çay ve gün batımı keyfi yapabilirsiniz.' },
+      { name: 'Hazarbaba Kayak Merkezi', dist: '~34 km', time: '38 dk', q: 'Hazarbaba Kayak Merkezi Elazığ', desc: 'Hazar Gölü manzarasına karşı kayak yapılabilen, kış sporları ve manzara tutkunları için popüler bir tesistir.', tip: 'Kış sezonunda çıkmadan önce pist ve hava durumunu kontrol edin.' },
+      { name: 'Keban Barajı ve Çırçır Şelalesi', dist: '~48 km', time: '45 dk', q: 'Çırçır Şelalesi Keban Elazığ', desc: 'Serin suları, yemyeşil doğası ve taze alabalık tesisleriyle ünlü keyifli bir günübirlik duraktır.', tip: 'Göl kenarında taze alabalık molası verebilirsiniz.' },
+      { name: 'Pertek Kalesi ve Feribot İskelesi', dist: '~52 km', time: '55 dk', q: 'Pertek Kalesi Tunceli Elazığ Feribot', desc: 'Keban Baraj Gölü suları içinde adayı andıran konumuyla büyüleyici bir manzara sunan tarihi kaledir.', tip: 'Karşıya geçiş için feribot saatlerini önceden kontrol etmeniz önerilir.' },
+      { name: 'Golan Kaplıcaları', dist: '~62 km', time: '60 dk', q: 'Golan Kaplıcaları Karakoçan Elazığ', desc: 'Şifalı termal suları ve doğal vadisiyle sağlık turizmi açısından öne çıkan huzurlu bir dinlenme noktasıdır.', tip: 'Sabah erken saatler daha sakin bir ziyaret sağlar.' },
+      { name: 'Saklıkapı ve Karaleylek Kanyonları', dist: '~68 km', time: '65 dk', q: 'Saklıkapı Kanyonu Baskil Elazığ', desc: 'Fırat kıyısında dik kaya duvarları ve berrak sularıyla macera ve doğa fotoğrafçılığı tutkunlarının gözde rotasıdır.', tip: 'Yürüyüş için kaymaz tabanlı uygun ayakkabı tercih edin.' },
+      { name: 'Palu Kalesi ve Murat Nehri', dist: '~75 km', time: '70 dk', q: 'Palu Kalesi Elazığ', desc: 'Murat Nehri kıyısında Urartu kaya mezarları, kitabeler ve tarihi köprü manzarasıyla öne çıkan köklü bir yerleşimdir.', tip: 'Tarihi dokuyu rahat gezmek için yarım gün ayırabilirsiniz.' }
+    ];
+
+    // Sıra numaralı görsel yükleyici (./1.jpg -> ./1.jpeg -> ./1.png -> ./elazig-gezilecek-yerler.jpg)
+    function placeImgTag(num, altText, cls) {
+      return `<img src="./${num}.jpg" alt="${altText}" class="${cls}" data-step="0" onerror="
+        const s = parseInt(this.dataset.step || '0');
+        if (s === 0) { this.dataset.step = '1'; this.src = './${num}.jpeg'; }
+        else if (s === 1) { this.dataset.step = '2'; this.src = './${num}.png'; }
+        else if (s === 2) { this.dataset.step = '3'; this.src = './elazig-gezilecek-yerler.jpg'; }
+        else { this.onerror = null; this.src = './elazig-gezilecek-yerler.jpeg'; }
+      " />`;
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.getElementById('lang-toggle').textContent = lang === 'tr' ? 'EN' : 'TR';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[lang][key]) el.textContent = I18N[lang][key];
+      });
+    }
+
+    function openModal(title, htmlContent) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = htmlContent;
+      document.getElementById('modal-overlay').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function renderHotelTab(tab) {
+      document.querySelectorAll('.hotel-tab-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tab);
+      });
+      const container = document.getElementById('hotel-tab-content');
+      if (tab === 'rooms') {
+        container.innerHTML = `
+          <div class="bg-[#7A0F28]/5 border gold-border rounded-2xl p-3 text-center mb-3">
+            <p class="text-xs font-bold text-[#4A0818]">Toplam 142 Oda • 14 Süit • 7 Oda Tipi</p>
+          </div>
+          <div class="space-y-2.5">
+            ${ROOM_TYPES.map(r => `
+              <div class="bg-white rounded-2xl p-3.5 border gold-border shadow-sm">
+                <h4 class="text-sm font-bold text-[#4A0818]">${r.name}</h4>
+                <p class="text-[11px] text-gray-600 mt-1 leading-relaxed">${r.features}</p>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (tab === 'halls') {
+        container.innerHTML = `
+          <div class="bg-[#7A0F28]/5 border gold-border rounded-2xl p-3 text-center mb-3">
+            <p class="text-xs font-bold text-[#4A0818]">7 Adet Toplantı, Kongre ve Davet Salonu</p>
+          </div>
+          <div class="space-y-2.5">
+            ${HALLS.map(h => `
+              <div class="bg-white rounded-2xl p-3.5 border gold-border shadow-sm flex items-center justify-between gap-3">
+                <div>
+                  <h4 class="text-sm font-bold text-[#4A0818]">${h.name}</h4>
+                  <p class="text-[11px] text-gray-500 mt-0.5">${h.type}</p>
+                </div>
+                <span class="text-[11px] font-bold bg-[#7A0F28]/10 text-[#7A0F28] px-2.5 py-1 rounded-full whitespace-nowrap">${h.cap}</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (tab === 'spa') {
+        container.innerHTML = `
+          <div class="space-y-2.5">
+            <div class="bg-white rounded-2xl p-4 border gold-border shadow-sm flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center shrink-0"><i data-lucide="waves" class="w-4 h-4"></i></div>
+              <div class="text-xs">
+                <div class="flex items-center gap-2">
+                  <h4 class="font-bold text-[#4A0818]">Açık Yüzme Havuzu</h4>
+                  <span class="text-[10px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">Sezonluk</span>
+                </div>
+                <p class="text-gray-600 mt-0.5">Yaz sezonunda misafirlerimizin kullanımına açık, ferah havuz ve güneşlenme alanı.</p>
+              </div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border gold-border shadow-sm flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0"><i data-lucide="flame" class="w-4 h-4"></i></div>
+              <div class="text-xs"><h4 class="font-bold text-[#4A0818]">Türk Hamamı & Sauna</h4><p class="text-gray-600 mt-0.5">Geleneksel hamam kültürü ve sıcak sauna ile yorgunluğunuzu atın.</p></div>
+            </div>
+          </div>
+        `;
+      } else if (tab === 'contact') {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-4 border gold-border shadow-sm space-y-3 text-xs">
+            <div class="flex items-start gap-2.5">
+              <i data-lucide="map-pin" class="w-4 h-4 text-[#7A0F28] shrink-0 mt-0.5"></i>
+              <p class="text-gray-700 leading-relaxed">Çaydaçıra Mah. Şehit Korgeneral Hulusi Sayın Cad. No:20 Elazığ</p>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <i data-lucide="phone" class="w-4 h-4 text-[#7A0F28] shrink-0"></i>
+              <a href="tel:+904242482000" class="font-bold text-[#4A0818]">+90 424 248 20 00</a>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <i data-lucide="globe" class="w-4 h-4 text-[#7A0F28] shrink-0"></i>
+              <a href="https://www.akgunelazighotel.com" target="_blank" rel="noopener" class="font-semibold text-[#7A0F28]">www.akgunelazighotel.com</a>
+            </div>
+          </div>
+        `;
+      }
+      lucide.createIcons();
+    }
+
+    function renderPlaceDetail(index) {
+      const p = PLACES[index];
+      const num = index + 1;
+      openModal(p.name, `
+        <button id="back-to-places" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#7A0F28] bg-[#7A0F28]/10 px-3 py-1.5 rounded-full active:scale-95 cursor-pointer">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Tüm Mekanlara Dön
+        </button>
+
+        <div class="bg-white rounded-2xl overflow-hidden border gold-border shadow-sm">
+          ${placeImgTag(num, p.name, 'w-full h-48 object-cover')}
+          <div class="p-4 space-y-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-[11px] font-bold bg-[#7A0F28]/10 text-[#7A0F28] px-2.5 py-1 rounded-full">📍 Otele ${p.dist}</span>
+              <span class="text-[11px] font-bold bg-[#C8963E]/15 text-[#9a6f25] px-2.5 py-1 rounded-full">🚗 Yaklaşık ${p.time}</span>
+            </div>
+            <h4 class="text-base font-extrabold text-[#4A0818] leading-snug">${num}. ${p.name}</h4>
+            <p class="text-xs text-gray-600 leading-relaxed">${p.desc}</p>
+            <div class="bg-[#F8F5F0] border gold-border rounded-xl p-3 text-xs text-[#7A0F28] font-medium">
+              💡 <strong>Ziyaret İpucu:</strong> ${p.tip}
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.q)}" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 w-full bg-[#7A0F28] text-white py-3 rounded-xl text-xs font-bold shadow-md active:scale-95 transition">
+              <i data-lucide="navigation" class="w-4 h-4"></i> Google Haritalar'da Yol Tarifi Al
+            </a>
+          </div>
+        </div>
+      `);
+      document.getElementById('back-to-places').addEventListener('click', () => renderModal('modal-places'));
+    }
+
+    function renderModal(id) {
+      if (id === 'modal-hotel') {
+        openModal(currentLang === 'tr' ? 'Otel Bilgileri' : 'Hotel Info', `
+          <div class="grid grid-cols-4 gap-1.5 mb-3">
+            <button class="hotel-tab-btn tab-btn active bg-white border gold-border rounded-xl py-2 text-[11px] font-bold text-[#4A0818] cursor-pointer" data-tab="rooms">Odalar</button>
+            <button class="hotel-tab-btn tab-btn bg-white border gold-border rounded-xl py-2 text-[11px] font-bold text-[#4A0818] cursor-pointer" data-tab="halls">Salonlar</button>
+            <button class="hotel-tab-btn tab-btn bg-white border gold-border rounded-xl py-2 text-[11px] font-bold text-[#4A0818] cursor-pointer" data-tab="spa">SPA</button>
+            <button class="hotel-tab-btn tab-btn bg-white border gold-border rounded-xl py-2 text-[11px] font-bold text-[#4A0818] cursor-pointer" data-tab="contact">İletişim</button>
+          </div>
+          <div id="hotel-tab-content"></div>
+        `);
+        document.querySelectorAll('.hotel-tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => renderHotelTab(btn.dataset.tab));
+        });
+        renderHotelTab('rooms');
+
+      } else if (id === 'modal-breakfast') {
+        openModal(currentLang === 'tr' ? 'Kahvaltı Saatleri' : 'Breakfast Hours', `
+          <div class="bg-white rounded-2xl p-5 border gold-border text-center space-y-4 shadow-sm">
+            <div class="w-12 h-12 rounded-2xl bg-[#C8963E]/15 text-[#9a6f25] mx-auto flex items-center justify-center"><i data-lucide="coffee" class="w-6 h-6"></i></div>
+            <div>
+              <p class="text-xs font-bold uppercase tracking-widest text-[#7A0F28]">Lobi Restaurant</p>
+              <p class="text-[11px] text-gray-500 mt-0.5">${currentLang === 'tr' ? 'Zengin açık büfe kahvaltı servisi' : 'Open buffet breakfast service'}</p>
+            </div>
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div class="bg-[#F8F5F0] border gold-border rounded-2xl p-3.5">
+                <p class="text-gray-500 font-medium">${currentLang === 'tr' ? 'Hafta İçi' : 'Weekdays'}</p>
+                <p class="text-base font-extrabold text-[#4A0818] mt-1">06:30 – 10:00</p>
+              </div>
+              <div class="bg-[#F8F5F0] border gold-border rounded-2xl p-3.5">
+                <p class="text-gray-500 font-medium">${currentLang === 'tr' ? 'Hafta Sonu' : 'Weekends'}</p>
+                <p class="text-base font-extrabold text-[#4A0818] mt-1">06:30 – 11:00</p>
+              </div>
+            </div>
+            <div class="bg-[#7A0F28]/5 border border-[#7A0F28]/20 rounded-2xl p-3.5 flex items-center justify-center gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-[#7A0F28] text-white flex items-center justify-center shrink-0"><i data-lucide="phone" class="w-4 h-4"></i></div>
+              <div class="text-left">
+                <p class="text-[11px] text-gray-500 font-medium">${currentLang === 'tr' ? 'Sipariş için Restaurant Dahili' : 'Restaurant Ext. for Orders'}</p>
+                <p class="text-base font-extrabold text-[#7A0F28] leading-tight">271</p>
+              </div>
+            </div>
+          </div>
+        `);
+
+      } else if (id === 'modal-wifi') {
+        openModal('Wi-Fi', currentLang === 'tr' ? `
+          <div class="bg-white rounded-2xl p-5 border gold-border text-center space-y-4 shadow-sm">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 mx-auto flex items-center justify-center"><i data-lucide="wifi" class="w-6 h-6"></i></div>
+            <div>
+              <p class="text-[11px] text-gray-400 uppercase tracking-wider font-semibold">Ağ Adı</p>
+              <p class="text-base font-extrabold text-[#4A0818] mt-0.5">Akgün Elazığ Hotel</p>
+            </div>
+            <div class="bg-[#F8F5F0] border gold-border rounded-2xl p-3.5 space-y-1">
+              <p class="text-xs text-gray-700 font-semibold">TC kimlik ve oda numaranızla giriş yapabilirsiniz</p>
+              <p class="text-[10.5px] text-gray-500">ilk ekranda şifre istemez</p>
+            </div>
+          </div>
+        ` : `
+          <div class="bg-white rounded-2xl p-5 border gold-border text-center space-y-4 shadow-sm">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 mx-auto flex items-center justify-center"><i data-lucide="wifi" class="w-6 h-6"></i></div>
+            <div>
+              <p class="text-[11px] text-gray-400 uppercase tracking-wider font-semibold">Network Name</p>
+              <p class="text-base font-extrabold text-[#4A0818] mt-0.5">Akgün Elazığ Hotel</p>
+            </div>
+            <p class="text-xs text-gray-500">Foreign guests can log in with their passport or the credentials below:</p>
+            <div class="grid grid-cols-2 gap-3 text-xs bg-[#F8F5F0] border gold-border p-3.5 rounded-2xl">
+              <div><span class="text-gray-400">User</span><br/><strong class="text-sm text-[#4A0818]">Guest</strong></div>
+              <div><span class="text-gray-400">Password</span><br/><strong class="text-sm text-[#4A0818]">2025</strong></div>
+            </div>
+          </div>
+        `);
+
+      } else if (id === 'modal-places') {
+        const listHtml = PLACES.map((p, idx) => {
+          const num = idx + 1;
+          return `
+            <button data-place-index="${idx}" class="place-item w-full text-left bg-white rounded-2xl p-2.5 border gold-border shadow-sm flex items-center gap-3 active:scale-[0.98] transition cursor-pointer">
+              <div class="w-14 h-14 rounded-xl overflow-hidden shrink-0 bg-[#4A0818]/10 relative">
+                ${placeImgTag(num, p.name, 'w-full h-full object-cover')}
+                <span class="absolute top-1 left-1 text-[9px] font-bold text-white bg-[#7A0F28]/90 w-4 h-4 rounded-full inline-flex items-center justify-center">${num}</span>
+              </div>
+              <div class="min-w-0 flex-1">
+                <h4 class="font-bold text-[#4A0818] text-sm truncate">${p.name}</h4>
+                <p class="text-[11px] text-gray-500 mt-0.5">Otele ${p.dist} • ${p.time} • Detaylar</p>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-[#C8963E] shrink-0 mr-1"></i>
+            </button>
+          `;
+        }).join('');
+
+        openModal(currentLang === 'tr' ? 'Elazığ Gezilecek Yerler' : 'Elazığ Guide', `
+          <img src="./elazig-gezilecek-yerler.jpg" onerror="this.onerror=null;this.src='./elazig-gezilecek-yerler.jpeg';" class="w-full h-36 object-cover rounded-2xl shadow-sm" alt="Elazığ Gezilecek Yerler" />
+          <div class="space-y-2.5">${listHtml}</div>
+        `);
+
+        document.querySelectorAll('.place-item').forEach(btn => {
+          btn.addEventListener('click', () => renderPlaceDetail(Number(btn.dataset.placeIndex)));
+        });
+
+      } else if (id === 'modal-avm') {
+        openModal('Akgün AVM', `
+          <div class="flex gap-2">
+            <input id="avm-search" type="text" placeholder="${currentLang === 'tr' ? 'Mağaza ara...' : 'Search store...'}" class="flex-1 px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs outline-none focus:border-[#7A0F28] bg-white" />
+            <a href="https://www.akgunavm.com/magazalar.php" target="_blank" rel="noopener" class="px-3.5 py-2.5 rounded-xl bg-[#7A0F28] text-white text-xs font-bold flex items-center gap-1">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Web
+            </a>
+          </div>
+          <div id="avm-grid" class="flex flex-wrap gap-2">
+            ${DEFAULT_STORES.map(s => `<span class="store-chip bg-white border gold-border px-3 py-1.5 rounded-xl text-[11px] font-semibold text-[#4A0818] shadow-sm">${s}</span>`).join('')}
+          </div>
+        `);
+        document.getElementById('avm-search').addEventListener('input', (e) => {
+          const val = e.target.value.toLowerCase();
+          document.querySelectorAll('.store-chip').forEach(chip => {
+            chip.style.display = chip.textContent.toLowerCase().includes(val) ? '' : 'none';
+          });
+        });
+
+      } else if (id === 'modal-events') {
+        openModal(currentLang === 'tr' ? 'Etkinliklerimiz' : 'Events', `
+          <div class="bg-white rounded-2xl p-6 border gold-border text-center space-y-4 shadow-sm">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] text-white mx-auto flex items-center justify-center shadow-lg">
+              <i data-lucide="instagram" class="w-8 h-8"></i>
+            </div>
+            <div>
+              <h4 class="text-base font-extrabold text-[#4A0818]">@akgun_elazig_hotel</h4>
+              <p class="text-xs text-gray-500 mt-1">${currentLang === 'tr' ? 'Güncel konser, davet ve etkinlik afişlerimizi görmek için' : 'View our latest concerts and event announcements on Instagram'}</p>
+            </div>
+            <a href="https://www.instagram.com/akgun_elazig_hotel/" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 w-full bg-gradient-to-r from-[#dc2743] to-[#bc1888] text-white py-3.5 rounded-2xl text-xs font-bold shadow-md active:scale-95 transition">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+              <span>${currentLang === 'tr' ? 'Instagram Sayfasını Aç' : 'Open Instagram Page'}</span>
+            </a>
+            <p class="text-[11px] text-gray-400 font-medium">${currentLang === 'tr' ? 'instagramdan takip edebilirsiniz' : 'follow us on instagram'}</p>
+          </div>
+        `);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      document.getElementById('lang-toggle').addEventListener('click', () => {
+        setLanguage(currentLang === 'tr' ? 'en' : 'tr');
+      });
+      document.querySelectorAll('[data-modal]').forEach(btn => {
+        btn.addEventListener('click', () => renderModal(btn.dataset.modal));
+      });
+      document.getElementById('modal-close').addEventListener('click', () => {
+        document.getElementById('modal-overlay').classList.add('hidden');
+      });
+      document.getElementById('modal-overlay').addEventListener('click', (e) => {
+        if (e.target.id === 'modal-overlay') e.target.classList.add('hidden');
+      });
+    });
+  </script>
+</body>
+</html>
